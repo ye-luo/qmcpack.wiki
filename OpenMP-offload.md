@@ -16,3 +16,6 @@ cmake -DCMAKE_C_COMPILER=mpixlc -DCMAKE_CXX_COMPILER=mpixlC \
       -DCMAKE_CXX_STANDARD_LIBRARIES=/sw/summit/gcc/6.4.0/lib64/libstdc++.a \
       ..
 ```
+
+Known issues:
+1. When OpenMP offload and CUDA are both enabled with the Clang compiler, there is some cuda execution failure.
