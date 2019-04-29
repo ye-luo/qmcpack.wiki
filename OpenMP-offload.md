@@ -1,4 +1,4 @@
-To enable OpenMP offload to GPU in QMCPACK, use the following cmake flag.
+To enable OpenMP offload to GPUs in QMCPACK, use the following cmake flag.
 ```
 -DENABLE_OFFLOAD=1
 ```
