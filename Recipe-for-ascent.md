@@ -1,0 +1,36 @@
+## Using clang
+```
+module load cmake essl netlib-lapack hdf5
+module load llvm # this needs to be separated from the previous module load
+module load gcc # I need to switch back to gcc for the netlib-lapack module
+
+BASE=/ccsopen/home/gbercea/patch-compiler
+
+export LD_LIBRARY_PATH=${BASE}/obj-release/lib:$LD_LIBRARY_PATH
+export LIBRARY_PATH=${BASE}/obj-release/lib:$LIBRARY_PATH
+
+export FFTW_HOME=/ccsopen/home/xw111luoye/opt/local
+export BOOST_ROOT=/ccsopen/home/xw111luoye/opt/boost_1_67_0
+
+export OMPI_CC=${BASE}/obj-release/bin/clang
+export OMPI_CXX=${BASE}/obj-release/bin/clang++
+
+git clone https://github.com/QMCPACK/qmcpack.git
+cd qmcpack
+mkdir build_clang
+cd build_clang
+cmake -DCMAKE_C_COMPILER=mpicc -DCMAKE_CXX_COMPILER=mpicxx \
+      -DCMAKE_C_FLAGS=--gcc-toolchain=/sw/ascent/gcc/8.1.1 -DCMAKE_CXX_FLAGS=--gcc-toolchain=/sw/ascent/gcc/8.1.1 \
+      -DENABLE_OFFLOAD=1 \
+      ..
+
+make -j32
+```
+Add CUDA part
+```
+cmake -DCMAKE_C_COMPILER=mpicc -DCMAKE_CXX_COMPILER=mpicxx \
+      -DCMAKE_C_FLAGS=--gcc-toolchain=/sw/ascent/gcc/8.1.1 -DCMAKE_CXX_FLAGS=--gcc-toolchain=/sw/ascent/gcc/8.1.1 \
+      -DENABLE_OFFLOAD=1 \
+      -DENABLE_CUDA=1 -DCUDA_ARCH=sm_70 -DCUDA_HOST_COMPILER=/sw/ascent/gcc/6.4.0/bin/gcc \
+      ..
+```
