@@ -34,3 +34,13 @@ cmake -DCMAKE_C_COMPILER=mpicc -DCMAKE_CXX_COMPILER=mpicxx \
       -DENABLE_CUDA=1 -DCUDA_ARCH=sm_70 -DCUDA_HOST_COMPILER=/sw/ascent/gcc/6.4.0/bin/gcc \
       ..
 ```
+
+Use lomp
+```
+cmake -DCMAKE_C_COMPILER=mpicc -DCMAKE_CXX_COMPILER=mpicxx \
+      -DCMAKE_C_FLAGS="--gcc-toolchain=/sw/ascent/gcc/8.1.1 -I${BASE}/lomp/lomp/source" \
+      -DCMAKE_CXX_FLAGS="--gcc-toolchain=/sw/ascent/gcc/8.1.1 -I${BASE}/lomp/lomp/source" \
+      -DENABLE_OFFLOAD=1 \
+      -DENABLE_CUDA=1 -DCUDA_ARCH=sm_70 -DCUDA_HOST_COMPILER=/sw/ascent/gcc/6.4.0/bin/gcc \
+      ..
+```
