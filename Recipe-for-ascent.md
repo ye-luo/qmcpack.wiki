@@ -44,3 +44,5 @@ cmake -DCMAKE_C_COMPILER=mpicc -DCMAKE_CXX_COMPILER=mpicxx \
       -DENABLE_CUDA=1 -DCUDA_ARCH=sm_70 -DCUDA_HOST_COMPILER=/sw/ascent/gcc/6.4.0/bin/gcc \
       ..
 ```
+In ./src/QMCWaveFunctions/CMakeFiles/qmcwfs.dir/Fermion/qmcwfs_generated_delayed_update_helper.cu.o.RELEASE.cmake
+In CMAKE_HOST_FLAGS, remove `-fopenmp-targets=nvptx64-nvidia-cuda` and `--gcc-toolchain=/sw/ascent/gcc/8.1.1`
