@@ -48,7 +48,7 @@ cmake -DCMAKE_C_COMPILER=mpicc -DCMAKE_CXX_COMPILER=mpicxx \
       ..
 ```
 
-Using XL
+## Using XL
 ```
 module load cmake essl netlib-lapack hdf5
 module load xl
