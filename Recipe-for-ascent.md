@@ -57,7 +57,8 @@ export FFTW_HOME=/ccsopen/home/xw111luoye/opt/local
 export BOOST_ROOT=/ccsopen/home/xw111luoye/opt/boost_1_67_0
 
 mkdir build_xl
-cmake -DCMAKE_C_COMPILER=mpixlc -DCMAKE_CXX_COMPILER=mpixlC
+cd build_xl
+cmake -DCMAKE_C_COMPILER=mpixlc -DCMAKE_CXX_COMPILER=mpixlC \
       -DENABLE_OFFLOAD=1 \
       -DCMAKE_CXX_FLAGS="-D__cplusplus=201402L -isystem /sw/ascent/gcc/6.4.0/include/c++/6.4.0/powerpc64le-none-linux-gnu -qgcc_cpp_stdinc=/sw/ascent/gcc/6.4.0/include/c++/6.4.0" -DCMAKE_CXX_STANDARD_LIBRARIES=/sw/ascent/gcc/6.4.0/lib64/libstdc++.a \
       ..
