@@ -22,7 +22,7 @@ Each `DiracDeterminant` has a `SPOSet* phi` which is base class pointer and the 
 When the VMC driver calls `WF.ratio(P, iat)`, the `ratio()` goes through all the components in vector `Z`.
 In `Z[0]->ratio()`, depending on the spin of electron `iat`, it goes to `Det[0]->ratio()` or `Det[1]->ratio()` which first calls `phi->evaluate(P, iat, value_vector)` to evaluate the values of all the single particle orbitals at position `P.activePos` (proposed position) and second do a dot product with the iat-th row of the transposed inverse Slater matrix. After that, `Z[1-3]->ratio()` are evaluated.
 
-`QMCHamiltonian` class is very similar to TrialWaveFunction, although `Z` holds components contributing to the local energy including kinetic energy, Coulomb interactions as well as non-local pseudo potentials `NonLocalECPotential`. For simplicity, put them Z[0], Z[1] and Z[2].
+`QMCHamiltonian` class is very similar to `TrialWaveFunction`, although `Z` holds components contributing to the local energy including kinetic energy, Coulomb interactions as well as non-local pseudo potentials `NonLocalECPotential`.
 ```
 class QMCHamiltonian
 {
@@ -36,12 +36,14 @@ public:
 } H;
 ```
 
-When VMC driver evaluates local energy, it goes through `Z[]`. Let us have a close look at `Z[2]`. `NonLocalECPotential::evaluate()` is a quite complicated function.
+When VMC driver evaluates local energy, it goes through `Z[]->evaluate()`. Let us have a close look at `NonLocalECPotential::evaluate()` is a quite a complicated function.
 ```
-for(int jel = 0; jel < nelec; jel++)
-  for(int iat = 0; iat < natom; iat++)
-    if(jel electron is within the pseudo potential region of iat)
-      PP[iat]->evaluateOne();
+NonLocalECPotential::evaluate() {
+  for(int jel = 0; jel < nelec; jel++)
+    for(int iat = 0; iat < natom; iat++)
+      if(jel electron is within the pseudo potential region of iat)
+        PP[iat]->evaluateOne();
+}
 ```
 Then `PP[iat]` is a `NonLocalECPComponent` class object. The evalauteOne function contains two implementations
 ```
@@ -64,7 +66,8 @@ NonLocalECPComponent::evaluateOne(ParticleSet& P, int iat, TrialWaveFunction& WF
       P.rejectMove(jel);
     }
   }
+  // projector evaluation based on psiratios.
 }  
 ```
-An more efficiently way is using `VirtualParticleSet` which is derived from `ParticleSet`.
-The electron `ParticleSet` holds electron coordinates `R` and electron-electron distance and electron-ion distance `DistTables[0/1]`. `VirtualParticleSet` holds the `nknot` quadrature point (QP) cooridnates in `R` and QP-electron distance and QP-ion distance `DistTables[0/1]`.
+A more efficiently way is using `VirtualParticleSet` which is derived from `ParticleSet`.
+The electron `ParticleSet` holds electron coordinates `R` and electron-electron distance and electron-ion distance `DistTables[0/1]`. `VirtualParticleSet` holds the `nknot` quadrature point (QP) cooridnates in `R` and QP-electron distance and QP-ion distance `DistTables[0/1]`. For this reason, many functions using `ParticleSet` can work directly with `VirtualParticleSet`. Particularly in hyrbid orbital representation, `evaluateRatios` handles the all the positions together and evaluations of AO radio functions only need to be done once. This cannot be implemented cleanly when looping over QPs. In the QMCPACK CUDA code, all the electron-ion pairs are batched as well as QPs, this scheme needs quite a lot of scratch memory (`N_elec*N_QP*N_elec-ion-pairs`) per walker for storing orbital values and needs significant rearrange of calls in `NonLocalECPotential` and `NonLocalECPComponent`, this may not be a good scheme to move on.
