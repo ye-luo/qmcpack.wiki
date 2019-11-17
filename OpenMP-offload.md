@@ -2,6 +2,7 @@ To enable OpenMP offload to GPUs in QMCPACK, use the following cmake flag.
 ```
 -DENABLE_OFFLOAD=1
 ```
+# Nvidia GPU
 
 In conjunction with CUDA math libraries, add the following cmake flag.
 ```
@@ -19,3 +20,9 @@ cmake -DCMAKE_C_COMPILER=mpixlc -DCMAKE_CXX_COMPILER=mpixlC \
 
 Known issues:
 1. When OpenMP offload and CUDA are both enabled with the Clang compiler, there is some cuda execution failure.
+
+# AMD GPU
+Using AOMP compiler
+```
+cmake -D CMAKE_C_COMPILER=/usr/lib/aomp/bin/clang  -D CMAKE_CXX_COMPILER=/usr/lib/aomp/bin/clang++  -D CMAKE_C_FLAGS="-march=native"    -D CMAKE_CXX_FLAGS="-march=native -Xopenmp-target=amdgcn-amd-amdhsa -march=gfx906"       -D OFFLOAD_TARGET="amdgcn-amd-amdhsa"       -D CMAKE_FIND_ROOT_PATH=/opt/math-libraries/OpenBLAS/current       -D QMC_MPI=0 -D ENABLE_OFFLOAD=1 ..
+```
