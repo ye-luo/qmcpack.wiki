@@ -1,12 +1,6 @@
-### Timing of DMC unified driver with dmc-a32-e384-cpu-XL-batch-w56.
+### Timing of DMC unified driver with dmc-a32-e384-cpu-XL-batch-w56 running on Summit, 7 batches and 8 walkers per batch.
 ```
     DMCBatched::RunSteps                        18.7519     0.2868             25       0.750077640
-      DMCBatched::Buffer                         0.1059     0.0021             50       0.002118520
-        WaveFunction::J1OrbitalSoA_buffer        0.0003     0.0003            225       0.000001531
-        WaveFunction::J2OrbitalSoA_buffer        0.0006     0.0006            225       0.000002851
-        WaveFunction::SlaterDet_buffer           0.1029     0.0338            225       0.000457150
-          DiracDeterminantBase::buffer           0.0691     0.0691            800       0.000086315
-      DMCBatched::Collectables                   0.0000     0.0000             25       0.000000686
       DMCBatched::Hamiltonian                   10.8243     0.0002             25       0.432971240
         Hamiltonian::ElecElec                    0.2055     0.2055             25       0.008218260
         Hamiltonian::IonIon                      0.0001     0.0001             25       0.000002132
@@ -31,27 +25,15 @@
           DiracDeterminantBase::spovgl           1.6316     1.6316           9600       0.000169960
         WaveFunction::SlaterDet_accept           1.1074     0.0326           9800       0.000113000
           DiracDeterminantBase::update           1.0748     1.0748          77105       0.000013939
-      ParticleSet::computeNewPosDT               0.0004     0.0004             93       0.000004679
-      ParticleSet::setActive                     0.0005     0.0005             93       0.000005547
-      WaveFunction::J1OrbitalSoA_VGL             0.0001     0.0001             93       0.000001082
-      WaveFunction::J1OrbitalSoA_accept          0.0000     0.0000            186       0.000000091
-      WaveFunction::J1OrbitalSoA_buffer          0.0001     0.0001             25       0.000005572
-      WaveFunction::J2OrbitalSoA_VGL             0.0007     0.0007             93       0.000007492
-      WaveFunction::J2OrbitalSoA_accept          0.0009     0.0009            186       0.000004625
-      WaveFunction::J2OrbitalSoA_buffer          0.0003     0.0003             25       0.000010941
-      WaveFunction::SlaterDet_VGL                0.0064     0.0002             93       0.000068360
-        DiracDeterminantBase::ratio              0.0018     0.0018             93       0.000019748
-        DiracDeterminantBase::spovgl             0.0044     0.0044             93       0.000046926
-      WaveFunction::SlaterDet_accept             0.0155     0.0001            186       0.000083486
-        DiracDeterminantBase::update             0.0154     0.0154            279       0.000055180
-      WaveFunction::SlaterDet_buffer             0.0159     0.0158             25       0.000634035
-        DiracDeterminantBase::buffer             0.0000     0.0000            186       0.000000105
 ```
 ### bottleneck 1
-Hamiltonian which spent most of its time in NonLocalECP spoval. Currently there is only quadrature point virtual move batching but no walker batching.
-Fixes: Need to implementing NLPP with batching namely propagate the batched interfaces down to  NonLocalECPComponent and then connect the batched interfaces of TWF.
+Hamiltonian which spent most of its time in NonLocalECP spoval. Currently there is only quadrature point virtual move batching but no walker batching. This is the reason for 34999 call counts, the time is basically spent in GPU runtime/driver overhead.
+Fixes: Need to implementing NLPP with batching namely propagating the batched interfaces down to  NonLocalECPComponent and then connect the batched interfaces of TWF. The call counts should be by 1 to 2 order of magnitude. The time should drop from 7.4189 to below 1 sec.
+
 ### bottleneck 2
-ParticleSet::donePbyP the structure factor calculation is slow. Probably this has already been solved by introducing MASSV. We need to make it working with XL compiler.
+ParticleSet::donePbyP the structure factor calculation is slow. Probably this has already been solved by introducing MASSV. We need to make it working with XL compiler. We can probably save 2 seconds.
+
+After solving 1 and 2, we should be able to run at least 2x faster and further increase walker count to have higher throughput.
 
 ## Changes needed for all problem sizes.
 ### NLPP walker batching is needed for all problem sizes even 512 atom.
