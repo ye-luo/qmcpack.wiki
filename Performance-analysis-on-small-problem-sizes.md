@@ -1,3 +1,4 @@
+### Timing of DMC unified driver with dmc-a32-e384-cpu-XL-batch-w56.
 ```
     DMCBatched::RunSteps                        18.7519     0.2868             25       0.750077640
       DMCBatched::Buffer                         0.1059     0.0021             50       0.002118520
@@ -46,3 +47,19 @@
       WaveFunction::SlaterDet_buffer             0.0159     0.0158             25       0.000634035
         DiracDeterminantBase::buffer             0.0000     0.0000            186       0.000000105
 ```
+### bottleneck 1
+Hamiltonian which spent most of its time in NonLocalECP spoval. Currently there is only quadrature point virtual move batching but no walker batching.
+Fixes: Need to implementing NLPP with batching namely propagate the batched interfaces down to  NonLocalECPComponent and then connect the batched interfaces of TWF.
+### bottleneck 2
+ParticleSet::donePbyP the structure factor calculation is slow. Probably this has already been solved by introducing MASSV. We need to make it working with XL compiler.
+
+## Changes needed for all problem sizes.
+### NLPP walker batching is needed for all problem sizes even 512 atom.
+When solving 512 atom there is only 1 walker per batch. To add more walker batching, NLPP(Hamiltonian) evaluation needs to be taken out from the movePbyP crowd scope and does walker batching at the population level.
+This requires quite a few steps.
+1. Split the updateBuffer to evaluateGL and copyToBuffer. updateBuffer handling some last bit computation and buffer handling. The role must be separated.
+2. Move copyFromBuffer and copyToBuffer outside the crowd scope but population scope. At the meantime, move H.evaluate to the population scope.
+This should give sufficient computation when doing walker batching in NLPP.
+
+### Distance table computation needs to be offloaded to GPU.
+At PPPG boundary condition, the distance table computation is quite heavy in 128 and 256 atom cell.
