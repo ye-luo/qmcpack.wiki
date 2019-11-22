@@ -36,7 +36,7 @@ ParticleSet::donePbyP the structure factor calculation is slow. Probably this ha
 ### bottleneck 3
 In this small problem size, distance table computation can probably reduced by 3x even without offload. So we may gain 1-2 seconds.
 
-After solving 1-3, we should be able to run at least 2x faster and further higher throughput by increasing walker counts. In this kind of small problems, I expect to have >50 walkers per GPU.
+After solving 1-3, we should be able to run at least 2x faster than the current code and further higher throughput by increasing walker counts. In this kind of small problems, I expect to have >50 walkers per GPU.
 
 ## Changes needed for all problem sizes.
 ### NLPP walker batching is needed for all problem sizes even 512 atom.
