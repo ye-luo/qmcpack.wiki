@@ -33,7 +33,10 @@ Fixes: Need to implementing NLPP with batching namely propagating the batched in
 ### bottleneck 2
 ParticleSet::donePbyP the structure factor calculation is slow. Probably this has already been solved by introducing MASSV. We need to make it working with XL compiler. We can probably save 2 seconds.
 
-After solving 1 and 2, we should be able to run at least 2x faster and further increase walker count to have higher throughput.
+### bottleneck 3
+In this small problem size, distance table computation can probably reduced by 3x even without offload. So we may gain 1-2 seconds.
+
+After solving 1-3, we should be able to run at least 2x faster and further higher throughput by increasing walker counts. In this kind of small problems, I expect to have >50 walkers per GPU.
 
 ## Changes needed for all problem sizes.
 ### NLPP walker batching is needed for all problem sizes even 512 atom.
