@@ -1,3 +1,32 @@
+### Timing of DMC legacy CUDA driver with dmc-a32-e384-gpu-w56 running on Summit, 56 walkers per GPU.
+```
+  DMCcuda                                   6.2804     0.3358              1       6.280354462
+    DMCcuda::Branch                         0.1751     0.1751             25       0.007002299
+    DMCcuda::Drift_Diffuse                  4.9510     2.1270             25       0.198041360
+      WaveFunction::SlaterDet_VGL           1.4216     1.4216          28800       0.000049361
+      WaveFunction::SlaterDet_accept        0.2762     0.2762           9600       0.000028766
+      WaveFunction::jastrow_V               0.5673     0.5673          38400       0.000014773
+      WaveFunction::jastrow_VGL             0.0009     0.0009           9600       0.000000097
+      WaveFunction::jastrow_derivs          0.5580     0.5580          28800       0.000019376
+    DMCcuda::Hamiltonian                    0.6136     0.0001             25       0.024542427
+      Hamiltonian::ElecElec                 0.1417     0.1417             25       0.005666318
+      Hamiltonian::IonIon                   0.0000     0.0000             25       0.000000818
+      Hamiltonian::Kinetic                  0.0015     0.0015             25       0.000059324
+      Hamiltonian::LocalECP                 0.0757     0.0757             25       0.003028199
+      Hamiltonian::NonLocalECP              0.3946     0.0941             25       0.015784679
+        WaveFunction::SlaterDet_NLratio     0.2534     0.2534             50       0.005068591
+        WaveFunction::jastrow_VGL           0.0157     0.0157             50       0.000313796
+        WaveFunction::jastrow_accept        0.0314     0.0314             50       0.000627142
+    DMCcuda::resize                         0.0029     0.0029             25       0.000117462
+    WaveFunction::SlaterDet_VGL             0.0207     0.0207             50       0.000414914
+    WaveFunction::SlaterDet_accept          0.0054     0.0054             25       0.000214380
+    WaveFunction::SlaterDet_recompute       0.0316     0.0316              1       0.031569478
+    WaveFunction::jastrow_NLratio           0.0000     0.0000              1       0.000000209
+    WaveFunction::jastrow_V                 0.1297     0.1297             75       0.001729709
+    WaveFunction::jastrow_VGL               0.0000     0.0000             25       0.000000124
+    WaveFunction::jastrow_accept            0.0000     0.0000              1       0.000000311
+    WaveFunction::jastrow_derivs            0.0146     0.0146             50       0.000291362
+```
 ### Timing of DMC unified driver with dmc-a32-e384-cpu-XL-batch-w56 running on Summit, 7 batches and 8 walkers per batch.
 ```
     DMCBatched::RunSteps                        18.7519     0.2868             25       0.750077640
