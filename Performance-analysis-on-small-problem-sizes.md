@@ -55,7 +55,7 @@
         WaveFunction::SlaterDet_accept           1.1074     0.0326           9800       0.000113000
           DiracDeterminantBase::update           1.0748     1.0748          77105       0.000013939
 ```
-### Timing of DMC unified driver with dmc-a32-e384-cpu-intel-batch-w56 running on dual socket Xeon 8180, 7 batches and 8 walkers per batch within an MPI rank. On this node, we put 8 MPI ranks each with 7 threads.
+### Timing of DMC unified driver with dmc-a32-e384-cpu-intel-w56 running on dual socket Xeon 8180, 7 batches and 8 walkers per batch within an MPI rank. On this node, we put 8 MPI ranks each with 7 threads.
 ```
   DMC                                       7.7408     0.0686              1       7.740798950
     DMCUpdatePbyP::Hamiltonian              4.0683     0.0015            200       0.020341556
