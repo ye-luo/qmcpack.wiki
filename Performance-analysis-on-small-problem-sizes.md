@@ -1,4 +1,4 @@
-### Timing of DMC legacy CUDA driver with dmc-a32-e384-gpu-w56 running on Summit, 56 walkers per GPU.
+### Timing of DMC legacy CUDA driver with dmc-a32-e384-gpu-w56 running on Summit, 56 walkers per GPU. On a Summit node, we put 6 MPI ranks each with 7 threads.
 ```
   DMCcuda                                   6.2804     0.3358              1       6.280354462
     DMCcuda::Branch                         0.1751     0.1751             25       0.007002299
@@ -27,7 +27,7 @@
     WaveFunction::jastrow_accept            0.0000     0.0000              1       0.000000311
     WaveFunction::jastrow_derivs            0.0146     0.0146             50       0.000291362
 ```
-### Timing of DMC unified driver with dmc-a32-e384-cpu-XL-batch-w56 running on Summit, 7 batches and 8 walkers per batch.
+### Timing of DMC unified driver with dmc-a32-e384-cpu-XL-batch-w56 running on Summit, 7 batches and 8 walkers per batch. On a Summit node, we put 6 MPI ranks each with 7 threads.
 ```
     DMCBatched::RunSteps                        18.7519     0.2868             25       0.750077640
       DMCBatched::Hamiltonian                   10.8243     0.0002             25       0.432971240
@@ -54,6 +54,31 @@
           DiracDeterminantBase::spovgl           1.6316     1.6316           9600       0.000169960
         WaveFunction::SlaterDet_accept           1.1074     0.0326           9800       0.000113000
           DiracDeterminantBase::update           1.0748     1.0748          77105       0.000013939
+```
+### Timing of DMC unified driver with dmc-a32-e384-cpu-intel-batch-w56 running on dual socket Xeon 8180, 7 batches and 8 walkers per batch within an MPI rank. On this node, we put 8 MPI ranks each with 7 threads.
+```
+  DMC                                       7.7408     0.0686              1       7.740798950
+    DMCUpdatePbyP::Hamiltonian              4.0683     0.0015            200       0.020341556
+      Hamiltonian::ElecElec                 0.2101     0.2101            200       0.001050303
+      Hamiltonian::IonIon                   0.0001     0.0001            200       0.000000632
+      Hamiltonian::Kinetic                  0.0005     0.0005            200       0.000002314
+      Hamiltonian::LocalECP                 0.0503     0.0503            200       0.000251600
+      Hamiltonian::NonLocalECP              3.8059     0.1174            200       0.019029355
+        ParticleSet::update                 0.4503     0.4503          35335       0.000012745
+        WaveFunction::SlaterDet_NLratio     2.9691     0.0174          35335       0.000084028
+          DiracDeterminantBase::spoval      2.9517     2.9517          35335       0.000083536
+        WaveFunction::jastrow_NLratio       0.2690     0.2690          70670       0.000003807
+    DMCUpdatePbyP::movePbyP                 3.2414     0.1897            200       0.016206890
+      ParticleSet::computeNewPosDT          0.0840     0.0840          76800       0.000001094
+      ParticleSet::donePbyP                 0.0740     0.0740            200       0.000370136
+      ParticleSet::setActive                0.1053     0.1053          76800       0.000001371
+      WaveFunction::SlaterDet_VGL           1.7837     0.0651         153600       0.000011612
+        DiracDeterminantBase::ratio         0.1867     0.1867         153600       0.000001216
+        DiracDeterminantBase::spovgl        1.5319     1.5319          76800       0.000019946
+      WaveFunction::SlaterDet_accept        0.3866     0.0361          76896       0.000005028
+        DiracDeterminantBase::update        0.3505     0.3505          77096       0.000004546
+      WaveFunction::jastrow_VGL             0.3361     0.3361         307200       0.000001094
+      WaveFunction::jastrow_accept          0.2819     0.2819         153792       0.000001833
 ```
 ### bottleneck 1
 Hamiltonian which spent most of its time in NonLocalECP spoval. Currently there is only quadrature point virtual move batching but no walker batching. This is the reason for 34999 call counts, the time is basically spent in GPU runtime/driver overhead.
