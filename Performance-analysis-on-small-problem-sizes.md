@@ -102,3 +102,34 @@ This should give sufficient computation when doing walker batching in NLPP.
 
 ### Distance table computation needs to be offloaded to GPU.
 At PPPG boundary condition, the distance table computation is quite heavy in 128 and 256 atom cell.
+
+## 2020-01-07 update NLPP batching completed bottleneck 1 resolved
+```
+    DMCBatched::RunSteps                        11.9704     0.0933             25       0.478816412
+      DMCBatched::Hamiltonian                    4.1132     0.0002             25       0.164527187
+        Hamiltonian::ElecElec                    0.2117     0.2117             25       0.008466089
+        Hamiltonian::IonIon                      0.0001     0.0001             25       0.000002179
+        Hamiltonian::Kinetic                     0.0002     0.0002             25       0.000006540
+        Hamiltonian::LocalECP                    0.0449     0.0449             25       0.001797381
+        Hamiltonian::NonLocalECP                 3.8562     0.0558             25       0.154248963
+          ParticleSet::update                    1.9166     1.9166          34999       0.000054762
+          WaveFunction::J1OrbitalSoA_NLratio     0.0722     0.0722           4774       0.000015116
+          WaveFunction::J2OrbitalSoA_NLratio     1.1286     1.1286           4774       0.000236399
+          WaveFunction::SlaterDet_NLratio        0.6831     0.0073           4774       0.000143079
+            DiracDeterminantBase::ratio          0.0601     0.0601           4774       0.000012579
+            DiracDeterminantBase::spoval         0.6157     0.6157           4774       0.000128973
+      DMCBatched::MovePbyP                       7.6262     0.0565             25       0.305047691
+        ParticleSet::acceptMove                  0.0281     0.0281          76705       0.000000367
+        ParticleSet::computeNewPosDT             0.7305     0.7305           9600       0.000076092
+        ParticleSet::donePbyP                    2.3720     2.3720            200       0.011859792
+        WaveFunction::J1OrbitalSoA_VGL           0.0562     0.0562          19200       0.000002928
+        WaveFunction::J1OrbitalSoA_accept        0.0100     0.0100           9800       0.000001017
+        WaveFunction::J2OrbitalSoA_VGL           0.5073     0.5073          19200       0.000026423
+        WaveFunction::J2OrbitalSoA_accept        0.6663     0.6663           9800       0.000067992
+        WaveFunction::SlaterDet_VGL              2.1183     0.0480          19200       0.000110327
+          DiracDeterminantBase::ratio            0.3256     0.3256         153600       0.000002120
+          DiracDeterminantBase::spovgl           1.7447     1.7447           9600       0.000181736
+        WaveFunction::SlaterDet_accept           1.0810     0.0305           9800       0.000110307
+          DiracDeterminantBase::update           1.0505     1.0505          77105       0.000013624
+```
+
