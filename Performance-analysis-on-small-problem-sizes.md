@@ -103,33 +103,33 @@ This should give sufficient computation when doing walker batching in NLPP.
 ### Distance table computation needs to be offloaded to GPU.
 At PPPG boundary condition, the distance table computation is quite heavy in 128 and 256 atom cell.
 
-## 2020-01-07 update NLPP batching completed bottleneck 1 resolved
+## 2020-01-07 update: NLPP walker batching completed and MASS connected. Both bottleneck 1 and 2 are resolved.
 ```
-    DMCBatched::RunSteps                        11.9704     0.0933             25       0.478816412
-      DMCBatched::Hamiltonian                    4.1132     0.0002             25       0.164527187
-        Hamiltonian::ElecElec                    0.2117     0.2117             25       0.008466089
-        Hamiltonian::IonIon                      0.0001     0.0001             25       0.000002179
-        Hamiltonian::Kinetic                     0.0002     0.0002             25       0.000006540
-        Hamiltonian::LocalECP                    0.0449     0.0449             25       0.001797381
-        Hamiltonian::NonLocalECP                 3.8562     0.0558             25       0.154248963
-          ParticleSet::update                    1.9166     1.9166          34999       0.000054762
-          WaveFunction::J1OrbitalSoA_NLratio     0.0722     0.0722           4774       0.000015116
-          WaveFunction::J2OrbitalSoA_NLratio     1.1286     1.1286           4774       0.000236399
-          WaveFunction::SlaterDet_NLratio        0.6831     0.0073           4774       0.000143079
-            DiracDeterminantBase::ratio          0.0601     0.0601           4774       0.000012579
-            DiracDeterminantBase::spoval         0.6157     0.6157           4774       0.000128973
-      DMCBatched::MovePbyP                       7.6262     0.0565             25       0.305047691
-        ParticleSet::acceptMove                  0.0281     0.0281          76705       0.000000367
-        ParticleSet::computeNewPosDT             0.7305     0.7305           9600       0.000076092
-        ParticleSet::donePbyP                    2.3720     2.3720            200       0.011859792
-        WaveFunction::J1OrbitalSoA_VGL           0.0562     0.0562          19200       0.000002928
-        WaveFunction::J1OrbitalSoA_accept        0.0100     0.0100           9800       0.000001017
-        WaveFunction::J2OrbitalSoA_VGL           0.5073     0.5073          19200       0.000026423
-        WaveFunction::J2OrbitalSoA_accept        0.6663     0.6663           9800       0.000067992
-        WaveFunction::SlaterDet_VGL              2.1183     0.0480          19200       0.000110327
+    DMCBatched::RunSteps                         9.8830     0.2178             25       0.395320220
+      DMCBatched::Hamiltonian                    3.9805     0.0002             25       0.159221144
+        Hamiltonian::ElecElec                    0.2110     0.2110             25       0.008440138
+        Hamiltonian::IonIon                      0.0000     0.0000             25       0.000001949
+        Hamiltonian::Kinetic                     0.0002     0.0002             25       0.000006393
+        Hamiltonian::LocalECP                    0.0453     0.0453             25       0.001812433
+        Hamiltonian::NonLocalECP                 3.7239     0.0545             25       0.148954065
+          ParticleSet::update                    1.8335     1.8335          33443       0.000054826
+          WaveFunction::J1OrbitalSoA_NLratio     0.0695     0.0695           4673       0.000014876
+          WaveFunction::J2OrbitalSoA_NLratio     1.0767     1.0767           4673       0.000230406
+          WaveFunction::SlaterDet_NLratio        0.6896     0.0071           4673       0.000147569
+            DiracDeterminantBase::ratio          0.0584     0.0584           4673       0.000012499
+            DiracDeterminantBase::spoval         0.6241     0.6241           4673       0.000133552
+      DMCBatched::MovePbyP                       5.5434     0.0590             25       0.221735064
+        ParticleSet::acceptMove                  0.0292     0.0292          76710       0.000000381
+        ParticleSet::computeNewPosDT             0.7353     0.7353           9600       0.000076589
+        ParticleSet::donePbyP                    0.2715     0.2715            200       0.001357680
+        WaveFunction::J1OrbitalSoA_VGL           0.0577     0.0577          19200       0.000003005
+        WaveFunction::J1OrbitalSoA_accept        0.0114     0.0114           9800       0.000001159
+        WaveFunction::J2OrbitalSoA_VGL           0.5101     0.5101          19200       0.000026568
+        WaveFunction::J2OrbitalSoA_accept        0.6705     0.6705           9800       0.000068423
+        WaveFunction::SlaterDet_VGL              2.1688     0.0481          19200       0.000112956
           DiracDeterminantBase::ratio            0.3256     0.3256         153600       0.000002120
-          DiracDeterminantBase::spovgl           1.7447     1.7447           9600       0.000181736
-        WaveFunction::SlaterDet_accept           1.0810     0.0305           9800       0.000110307
-          DiracDeterminantBase::update           1.0505     1.0505          77105       0.000013624
+          DiracDeterminantBase::spovgl           1.7950     1.7950           9600       0.000186982
+        WaveFunction::SlaterDet_accept           1.0299     0.0309           9800       0.000105090
+          DiracDeterminantBase::update           0.9989     0.9989          77110       0.000012955
 ```
-
+NonLocalECP spoval only needs 0.6241 seconds and ParticleSet::donePbyP goes down to 0.27 seconds.
