@@ -103,7 +103,7 @@ This should give sufficient computation when doing walker batching in NLPP.
 ### Distance table computation needs to be offloaded to GPU.
 At PPPG boundary condition, the distance table computation is quite heavy in 128 and 256 atom cell.
 
-## 2020-01-07 update: NLPP walker batching completed and MASS connected. Both bottleneck 1 and 2 are resolved. This is the same run as 2) on Summit.
+## 2020-01-07 update: NLPP walker batching completed and MASS connected. Both bottleneck 1 and 2 are resolved. This is the same run as above [2)](https://github.com/ye-luo/qmcpack/wiki/Performance-analysis-on-small-problem-sizes#2-timing-of-dmc-unified-driver-with-dmc-a32-e384-cpu-xl-batch-w56-running-on-summit-7-batches-and-8-walkers-per-batch-on-a-summit-node-we-put-6-mpi-ranks-each-with-7-threads) on Summit.
 ```
     DMCBatched::RunSteps                         9.8830     0.2178             25       0.395320220
       DMCBatched::Hamiltonian                    3.9805     0.0002             25       0.159221144
