@@ -1,4 +1,4 @@
-### Timing of DMC legacy CUDA driver with dmc-a32-e384-gpu-w56 running on Summit, 56 walkers per GPU. On a Summit node, we put 6 MPI ranks each with 7 threads.
+### 1) Timing of DMC legacy CUDA driver with dmc-a32-e384-gpu-w56 running on Summit, 56 walkers per GPU. On a Summit node, we put 6 MPI ranks each with 7 threads.
 ```
   DMCcuda                                   6.2804     0.3358              1       6.280354462
     DMCcuda::Branch                         0.1751     0.1751             25       0.007002299
@@ -27,7 +27,7 @@
     WaveFunction::jastrow_accept            0.0000     0.0000              1       0.000000311
     WaveFunction::jastrow_derivs            0.0146     0.0146             50       0.000291362
 ```
-### Timing of DMC unified driver with dmc-a32-e384-cpu-XL-batch-w56 running on Summit, 7 batches and 8 walkers per batch. On a Summit node, we put 6 MPI ranks each with 7 threads.
+### 2) Timing of DMC unified driver with dmc-a32-e384-cpu-XL-batch-w56 running on Summit, 7 batches and 8 walkers per batch. On a Summit node, we put 6 MPI ranks each with 7 threads.
 ```
     DMCBatched::RunSteps                        18.7519     0.2868             25       0.750077640
       DMCBatched::Hamiltonian                   10.8243     0.0002             25       0.432971240
@@ -55,7 +55,7 @@
         WaveFunction::SlaterDet_accept           1.1074     0.0326           9800       0.000113000
           DiracDeterminantBase::update           1.0748     1.0748          77105       0.000013939
 ```
-### Timing of DMC cpu driver with dmc-a32-e384-cpu-intel-ref-w56 running on dual socket Xeon 8180, 56 walkers per MPI rank. On this node, we put 8 MPI ranks each with 7 threads.
+### 3) Timing of DMC cpu driver with dmc-a32-e384-cpu-intel-ref-w56 running on dual socket Xeon 8180, 56 walkers per MPI rank. On this node, we put 8 MPI ranks each with 7 threads.
 ```
   DMC                                       7.7408     0.0686              1       7.740798950
     DMCUpdatePbyP::Hamiltonian              4.0683     0.0015            200       0.020341556
@@ -103,7 +103,7 @@ This should give sufficient computation when doing walker batching in NLPP.
 ### Distance table computation needs to be offloaded to GPU.
 At PPPG boundary condition, the distance table computation is quite heavy in 128 and 256 atom cell.
 
-## 2020-01-07 update: NLPP walker batching completed and MASS connected. Both bottleneck 1 and 2 are resolved.
+## 2020-01-07 update: NLPP walker batching completed and MASS connected. Both bottleneck 1 and 2 are resolved. This is the same run as 2) on Summit.
 ```
     DMCBatched::RunSteps                         9.8830     0.2178             25       0.395320220
       DMCBatched::Hamiltonian                    3.9805     0.0002             25       0.159221144
