@@ -9,20 +9,25 @@ In conjunction with CUDA math libraries, add the following cmake flag.
 -DENABLE_CUDA=1 # This is not the QMC_CUDA flag for the CUDA kernels.
 ```
 
-When using XL 16.1.1 which doesn't support C++14, use the following cmake line on Summit
+When using XL 16.1.1 which doesn't support C++14, use the following cmake line on Summit P9+V100
 ```
 cmake -DCMAKE_C_COMPILER=mpixlc -DCMAKE_CXX_COMPILER=mpixlC \
       -DENABLE_OFFLOAD=1 -DENABLE_CUDA=1 \
-      -DCMAKE_CXX_FLAGS="-D__cplusplus=201402L -isystem /sw/summit/gcc/6.4.0/include/c++/6.4.0/powerpc64le-none-linux-gnu -qgcc_cpp_stdinc=/sw/summit/gcc/6.4.0/include/c++/6.4.0" \
+      -DCMAKE_CXX_FLAGS="-qxflag=disable__cplusplusOverride -isystem /sw/summit/gcc/6.4.0/include/c++/6.4.0/powerpc64le-none-linux-gnu -qgcc_cpp_stdinc=/sw/summit/gcc/6.4.0/include/c++/6.4.0" \
       -DCMAKE_CXX_STANDARD_LIBRARIES=/sw/summit/gcc/6.4.0/lib64/libstdc++.a \
       ..
 ```
-
+Although LLVM Clang compiler supports OpenMP offload. There are few outstanding bugs causing it not being able to compile and run QMCPACK.
 Known issues:
-1. When OpenMP offload and CUDA are both enabled with the Clang compiler, there is some cuda execution failure.
+1. Only support CUDA 10.0 and below. https://bugs.llvm.org/show_bug.cgi?id=44587
+2. cmath/math.h header file conflict affecting x86. https://bugs.llvm.org/show_bug.cgi?id=42061 https://bugs.llvm.org/show_bug.cgi?id=42798 https://bugs.llvm.org/show_bug.cgi?id=42799
+3. Static linking fat binary is still broken and causes runtime error. https://bugs.llvm.org/show_bug.cgi?id=42395 and https://bugs.llvm.org/show_bug.cgi?id=38703
+4. The offload library is single threaded and uses single CUDA stream. http://lists.llvm.org/pipermail/openmp-dev/2019-December/002986.html
+5. (only checked with Clang8 not recently) when OpenMP offload and CUDA are both enabled with the Clang compiler, there is some cuda execution failure.
 
 # AMD GPU
 Using AOMP compiler
 ```
 cmake -D CMAKE_C_COMPILER=/usr/lib/aomp/bin/clang  -D CMAKE_CXX_COMPILER=/usr/lib/aomp/bin/clang++  -D CMAKE_C_FLAGS="-march=native"    -D CMAKE_CXX_FLAGS="-march=native -Xopenmp-target=amdgcn-amd-amdhsa -march=gfx906"       -D OFFLOAD_TARGET="amdgcn-amd-amdhsa"       -D CMAKE_FIND_ROOT_PATH=/opt/math-libraries/OpenBLAS/current       -D QMC_MPI=0 -D ENABLE_OFFLOAD=1 ..
 ```
+Due to Clang issue 4. Safe to run with 1 thread only.
