@@ -27,13 +27,18 @@ Known issues:
 5. (only checked with Clang8, not recently due to 1,2,3 issues) when OpenMP offload and CUDA are both enabled with the Clang compiler, there is some CUDA execution failure.
 
 ## Cray
-Clang derived Cray compilers 9.0 compile and run QMCPACK.
+Clang derived Cray compilers 9.0 can compile but cannot link QMCPACK.
 ```
 cmake -DCMAKE_C_COMPILER=cc -DCMAKE_CXX_COMPILER=CC -DENABLE_OFFLOAD=1 -DENABLE_CUDA=1 -DQMC_MIXED_PRECISION=1 -DCUDA_ARCH=sm_70 -DCUDA_HOST_COMPILER=`which gcc` -DENABLE_TIMERS=1 ..
 ```
 Known issues:
 1. Clang issue #2 affects Cray 9.1 and 10.
-2. Only default stream is used in Cray 9.0
+2. Linking error modf, sincos, sincosf
+```
+@E@nvlink error   : Undefined reference to 'modf' in '/tmp/cooltmp-fed625/tmp_cce_omp_offload_linkerlibqmcwfs.a__SplineC2ROMP.cpp.o__sec.cubin'
+
+```
+3. Only default stream is used in Cray 9.0 OpenMP runtime library.
 
 # AMD GPU
 ## AOMP
