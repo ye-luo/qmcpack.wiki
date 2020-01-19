@@ -20,14 +20,14 @@ cmake -DCMAKE_C_COMPILER=mpixlc -DCMAKE_CXX_COMPILER=mpixlC \
 Although LLVM Clang compiler supports OpenMP offload. There are few outstanding bugs causing it not being able to compile and run QMCPACK.
 Known issues:
 1. Only support CUDA 10.0 and below. https://bugs.llvm.org/show_bug.cgi?id=44587
-2. cmath/math.h header file conflict affecting x86. https://bugs.llvm.org/show_bug.cgi?id=42061 https://bugs.llvm.org/show_bug.cgi?id=42798 https://bugs.llvm.org/show_bug.cgi?id=42799
+2. cmath/math.h header file conflict affecting x86. https://bugs.llvm.org/show_bug.cgi?id=42061, https://bugs.llvm.org/show_bug.cgi?id=42798, https://bugs.llvm.org/show_bug.cgi?id=42799
 3. Static linking fat binary is still broken and causes runtime error. https://bugs.llvm.org/show_bug.cgi?id=42395 and https://bugs.llvm.org/show_bug.cgi?id=38703
-4. The offload library is single threaded and uses single CUDA stream. http://lists.llvm.org/pipermail/openmp-dev/2019-December/002986.html
-5. (only checked with Clang8 not recently) when OpenMP offload and CUDA are both enabled with the Clang compiler, there is some cuda execution failure.
+4. The offload library is single threaded and uses the default stream CUDA stream which constrains performance. http://lists.llvm.org/pipermail/openmp-dev/2019-December/002986.html
+5. (only checked with Clang8, not recently due to 1,2,3 issues) when OpenMP offload and CUDA are both enabled with the Clang compiler, there is some CUDA execution failure.
 
 # AMD GPU
 Using AOMP compiler
 ```
 cmake -D CMAKE_C_COMPILER=/usr/lib/aomp/bin/clang  -D CMAKE_CXX_COMPILER=/usr/lib/aomp/bin/clang++  -D CMAKE_C_FLAGS="-march=native"    -D CMAKE_CXX_FLAGS="-march=native -Xopenmp-target=amdgcn-amd-amdhsa -march=gfx906"       -D OFFLOAD_TARGET="amdgcn-amd-amdhsa"       -D CMAKE_FIND_ROOT_PATH=/opt/math-libraries/OpenBLAS/current       -D QMC_MPI=0 -D ENABLE_OFFLOAD=1 ..
 ```
-Due to Clang issue 4. Safe to run with 1 thread only.
+Due to Clang issue 4, libomptarget is only safe to work with 1 thread. AOMP supports multiple GPU queues and the data race in libomptarget causes multi-threaded run to fail.
