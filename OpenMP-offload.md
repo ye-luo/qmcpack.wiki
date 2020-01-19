@@ -33,7 +33,7 @@ cmake -DCMAKE_C_COMPILER=cc -DCMAKE_CXX_COMPILER=CC -DENABLE_OFFLOAD=1 -DENABLE_
 ```
 Known issues:
 1. Clang issue #2 affects Cray 9.1 and 10.
-2. Fat binary linker error modf, sincos, sincosf
+2. Fat binary linker error modf, sincos, sincosf with Cray 9.0
 ```
 @E@nvlink error   : Undefined reference to 'modf' in '/tmp/cooltmp-fed625/tmp_cce_omp_offload_linkerlibqmcwfs.a__SplineC2ROMP.cpp.o__sec.cubin'
 
