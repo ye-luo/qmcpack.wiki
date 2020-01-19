@@ -26,6 +26,15 @@ Known issues:
 4. The offload library is single threaded and uses the default stream CUDA stream which constrains performance. http://lists.llvm.org/pipermail/openmp-dev/2019-December/002986.html
 5. (only checked with Clang8, not recently due to 1,2,3 issues) when OpenMP offload and CUDA are both enabled with the Clang compiler, there is some CUDA execution failure.
 
+## Cray
+Clang derived Cray compilers 9.0 compile and run QMCPACK.
+```
+cmake -DCMAKE_C_COMPILER=cc -DCMAKE_CXX_COMPILER=CC -DENABLE_OFFLOAD=1 -DENABLE_CUDA=1 -DQMC_MIXED_PRECISION=1 -DCUDA_ARCH=sm_70 -DCUDA_HOST_COMPILER=`which gcc` -DENABLE_TIMERS=1 ..
+```
+Known issues:
+1. Clang issue #2 affects Cray 9.1 and 10.
+2. Only default stream is used in Cray 9.0
+
 # AMD GPU
 ## AOMP
 Using AOMP compiler
