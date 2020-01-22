@@ -45,7 +45,7 @@ Known issues:
 
 # AMD GPU
 ## AOMP
-Using AOMP compiler
+Using AOMP compiler. Verified with 0.7-6 release and Radeon VII.
 ```
 cmake -D CMAKE_C_COMPILER=/usr/lib/aomp/bin/clang  -D CMAKE_CXX_COMPILER=/usr/lib/aomp/bin/clang++ \
       -D CMAKE_C_FLAGS="-march=native"
