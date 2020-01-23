@@ -9,7 +9,8 @@ In conjunction with CUDA math libraries, add the following cmake flag.
 -DENABLE_CUDA=1 # This is not the QMC_CUDA flag for the CUDA kernels.
 ```
 ## XL
-When using XL 16.1.1 which doesn't support C++17, use the following cmake line on Summit P9+V100
+XL 16.1.1 Linux version is not fully C++14 compliant but enough for the current QMCPACK needs. Use `-qxflag=disable__cplusplusOverride` to override C++ macro and use C++14 features.
+Use the following cmake line on Summit P9+V100
 ```
 cmake -DCMAKE_C_COMPILER=mpixlc -DCMAKE_CXX_COMPILER=mpixlC \
       -DENABLE_OFFLOAD=1 -DENABLE_CUDA=1 \
