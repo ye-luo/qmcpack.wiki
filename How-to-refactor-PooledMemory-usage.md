@@ -1,8 +1,9 @@
-PooledMemory() belongs to a walker.
+### Current implementation
+PooledMemory belongs to a walker.
 
 In the old code TWF is used as slots. N_TWF /= N_w.
-This pattern is actually necessary. When system is big, N_w is typically the same as N_TWF.
-When system is small, memory is not an issue even TWF needs more memory than N_w. So we can affort N_TWF = N_w.
+This pattern is actually unnecessary. When system is big, N_w is typically the same as N_TWF.
+When system is small, memory is not an issue even TWF needs more memory than N_w. So we can afford N_TWF = N_w.
 
 1. registerBuffer reserves size of TWF needed memory in the PM of walkers.
 2. Before an calculation, copyFromBuffer takes data from PM
@@ -14,7 +15,7 @@ The current WFC operates in two modes.
 
 The advantage of PM. It is a single contiguous resident memory and can issue single MPI isend/recv.
 
-Proposed change.
+### Proposed change
 No more use PM but use WalkerExchangeMemView. It is restricted to branching step only.
 WalkerExchangeMemView holds a list of memory regions by address to be exchanged.
 
