@@ -20,6 +20,7 @@ No more use PM but use WalkerExchangeMemView. It is restricted to branching step
 WalkerExchangeMemView holds a list of memory regions by address to be exchanged.
 
 Each WFC implements
+```C++
 WFC::contributeView(WalkerExchangeMemView& view)
 {
    view.add(psiM.first_address(), psiM.last_address()); // vector, matrix....
@@ -33,3 +34,4 @@ WalkerExchangeMemView
   isend/ircev() // for beyond an MPI rank.
   packing/unpacking() // for small memory segment as an optimization.
 }
+```
