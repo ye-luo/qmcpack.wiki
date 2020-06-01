@@ -21,4 +21,11 @@ In MPI case, the situation is more complicated.
 * If the calling class has no communicator object, method 3 is preferred.
 Avoid APP_ABORT(msg) which adds difficulty to unit tests.
 
+The following pattern in the current code is sick.
+```
+app_error() << "    Global grid needs to be defined." << std::endl;
+APP_ABORT("ECPComponentBuilder::buildSemiLocalAndLocal");
+```
+A non-root rank may abort all the ranks before rank 0 hitting the error printing.
+ 
 Currently 2), 3) and 4) add "Fatal Error. Aborting at " before msg.
