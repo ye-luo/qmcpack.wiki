@@ -12,7 +12,7 @@ To stop the exectution:
 1) abort(), exit() **DO NOT USE**
 2) APP_ABORT(msg). noMPI case calls exit(1), MPI case calls MPI_Abort(MPI_COMM_WORLD). **Deprecated way**.
 3) throw std::runtime_error(msg). When an unhandled exception is caught, catch internally calls APP_ABORT(msg). If multiple ranks hit APP_ABORT approximately at the same time, multiple copies of the message may gets printed.
-4) Communicate::barrier_and_abort(msg). All ranks in the communicator should call this function to avoid hanging. Internally `app_error() << msg` ensures printing only once. Suitable for errors replicated on every node. 
+4) Communicate::barrier_and_abort(msg). All ranks in the communicator should call this function to avoid hanging. Internally `if (!rank()) std::cerr << msg` ensures printing only once. Suitable for errors replicated on every node. 
 
 In noMPI case, difference is subtle among all exit methods.
 
