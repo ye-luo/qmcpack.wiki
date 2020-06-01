@@ -15,6 +15,7 @@ To stop the exectution:
 4) Communicate::barrier_and_abort(msg). All ranks in the communicator should call this function to avoid hanging. Internally `app_error() << msg` ensures printing only once. Suitable for errors replicated on every node. 
 
 In noMPI case, difference is subtle among all exit methods.
+
 In MPI case, the situation is more complicated.
 * If the calling class has a communicator and the error is triggered on every rank. method 4 is best.
 * If the calling class has no communicator object, method 3 is preferred.
