@@ -20,3 +20,5 @@ In MPI case, the situation is more complicated.
 * If the calling class has a communicator and the error is triggered on every rank. method 4 is best.
 * If the calling class has no communicator object, method 3 is preferred.
 Avoid APP_ABORT(msg) which adds difficulty to unit tests.
+
+Currently 2), 3) and 4) add "Fatal Error. Aborting at " before msg.
