@@ -1,8 +1,8 @@
 The following output stream prints on rank 0 only:
 ```
 app_log() # std::cout 
-app_warning() # std::cerr << "WARNING"
-app_error() # std::cerr << "ERROR"
+app_warning() # std::cerr << "WARNING "
+app_error() # std::cerr << "ERROR "
 ```
 Use them only when printed message is identical on all the MPI ranks.
 If not, print with std::cout or std::cerr unless printing only on rank 0 is desired.
