@@ -4,11 +4,11 @@ app_log() # std::cout
 app_warning() # std::cerr << "WARNING "
 app_error() # std::cerr << "ERROR "
 ```
-Use them only when printed message is identical on all the MPI ranks.
-If not, print with std::cout or std::cerr unless printing only on rank 0 is desired.
+Use them when the printed message is identical on all the MPI ranks.
+If not, print with std::cout or std::cerr unless printing on rank 0 only is desired.
 Avoid directly using app_error() because usually the program needs to be properly stopped and the message must be printed properly.
 
-To stop the code:
+To stop the exectution:
 1) abort(), exit() **DO NOT USE**
 2) APP_ABORT(msg). noMPI case calls exit(1), MPI case calls MPI_Abort(MPI_COMM_WORLD). **Deprecated way**.
 3) throw std::runtime_error(msg). When an unhandled exception is caught, catch internally calls APP_ABORT(msg). If multiple ranks hit APP_ABORT approximately at the same time, multiple copies of the message may gets printed.
@@ -16,6 +16,6 @@ To stop the code:
 
 In noMPI case, difference is subtle among all exit methods.
 In MPI case, the situation is more complicated.
-* If the class has a communicator and the error is triggered on every rank. method 4 is best.
-* If the class has no communicator object, method 3 is preferred.
+* If the calling class has a communicator and the error is triggered on every rank. method 4 is best.
+* If the calling class has no communicator object, method 3 is preferred.
 Avoid APP_ABORT(msg) which adds difficulty to unit tests.
