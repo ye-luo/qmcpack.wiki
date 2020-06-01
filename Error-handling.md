@@ -10,8 +10,8 @@ Avoid directly using app_error() because usually the program needs to be properl
 
 To stop the code:
 1) abort(), exit() **DO NOT USE**
-2) APP_ABORT(msg). noMPI case calls exit(1), MPI case calls MPI_Abort. Deprecated way.
-3) throw std::runtime_error(msg). When exception is caught, call APP_ABORT(msg)
+2) APP_ABORT(msg). noMPI case calls exit(1), MPI case calls MPI_Abort. **Deprecated way**.
+3) throw std::runtime_error(msg). When exception is caught, call APP_ABORT(msg). If multiple ranks hit APP_ABORT approximately at the same time, multiple copies of the message may gets printed.
 4) Communicate::barrier_and_abort(msg). All ranks in the communicator should call this function to avoid hanging. Internally `app_error() << msg` ensures printing only once. Suitable for errors replicated on every node. 
 
 In noMPI case, difference is subtle among all exit methods.
