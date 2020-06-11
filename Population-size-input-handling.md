@@ -34,3 +34,6 @@ crowd_size
 
 ##### Step 3. Compute crowd_size for every crowd.
 local_walkers >= 1. Crowd_size can be 0 in some crowds. Crowds_size differ by 1 at maximum among crowds.
+
+#### Extra thoughts.
+We may provide crowd_size_input option in the future. It should represent walkers per threads and walker per GPU. But I would say it is not very critical. Because for CPU we mostly want 1, for GPU we desire a large number. Giving the value in the input results in non-portable input file. If we really need to add it, the steps 2 and 3 need 8 cases to cover.
