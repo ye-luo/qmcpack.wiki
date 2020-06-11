@@ -1,5 +1,5 @@
 #### Rules
-Interpret every input parameter exactly.
+Interpret every provided input parameter exactly.
 Input value has higher priority than default or derived value.
 Input variable should be ready-only once been loaded.
 
