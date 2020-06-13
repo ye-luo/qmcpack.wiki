@@ -49,7 +49,7 @@ Known issues:
 Using AOMP compiler. Verified with 0.7-6 release and Radeon VII.
 ```
 cmake -D CMAKE_C_COMPILER=/usr/lib/aomp/bin/clang  -D CMAKE_CXX_COMPILER=/usr/lib/aomp/bin/clang++ \
-      -D CMAKE_C_FLAGS="-march=native"
+      -D CMAKE_C_FLAGS="-march=native" \
       -D CMAKE_CXX_FLAGS="-march=native -Xopenmp-target=amdgcn-amd-amdhsa -march=gfx906" \
       -D OFFLOAD_TARGET="amdgcn-amd-amdhsa" \
       -D CMAKE_FIND_ROOT_PATH=/opt/math-libraries/OpenBLAS/current \
