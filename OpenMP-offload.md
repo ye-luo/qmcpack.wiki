@@ -18,6 +18,11 @@ cmake -DCMAKE_C_COMPILER=mpixlc -DCMAKE_CXX_COMPILER=mpixlC \
       -DCMAKE_CXX_STANDARD_LIBRARIES=/sw/summit/gcc/6.4.0/lib64/libstdc++.a \
       ..
 ```
+
+To get register usage, smem:
+1. Add -Xptxas -v to CMAKE_CXX_FLAGS to print per cpp
+2. Add -Xnvcc --nvlink-options=-v to CMAKE_EXE_LINKER_FLAGS to print at linking
+
 ## Clang
 Although LLVM Clang compiler supports OpenMP offload. There are few outstanding bugs causing it not being able to compile and run QMCPACK.
 Known issues:
@@ -27,6 +32,9 @@ Known issues:
 4. ~~The offload library is single threaded and uses the default stream CUDA stream which constrains performance. http://lists.llvm.org/pipermail/openmp-dev/2019-December/002986.html~~ Some level multi-stream support is avaible in libomptarget to be released in clang 11.
 5. ~~(only checked with Clang8, not recently due to 1,2,3 issues) when OpenMP offload and CUDA are both enabled with the Clang compiler, there is some CUDA execution failure.~~ offloading from multiple host threads causes data race. https://bugs.llvm.org/show_bug.cgi?id=46257
 
+To get register usage, smem:
+1. Add -Xcuda-ptxas -v to CMAKE_CXX_FLAGS to print per cpp
+2. Add -v to CMAKE_EXE_LINKER_FLAGS to print at linking
 ## Cray
 Clang derived Cray compilers 9.0 can compile but cannot link QMCPACK.
 ```
