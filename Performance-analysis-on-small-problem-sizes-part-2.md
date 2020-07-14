@@ -1,3 +1,4 @@
+### Timing of DMC unified driver with dmc-a32-e384-cpu-Clang-batch-w1344 running on Summit, 7 batches and 8 walkers per batch. On a Summit node, we put 6 MPI ranks each with 7 threads.
 ```
     DMCBatched::RunSteps                       139.6967     1.3720             25       5.587869120
       DMCBatched::Hamiltonian                   76.8406     0.0103             25       3.073624086
