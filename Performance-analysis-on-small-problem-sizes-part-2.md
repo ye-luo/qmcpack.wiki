@@ -30,4 +30,4 @@
           DiracDeterminantBatched::D2H           5.3597     5.3597             50       0.107194562
 ```
 
-ParticleSet::update and WaveFunction::J2OrbitalSoA are taking the majority of the time, 84.4 seconds of totally 139.7 seconds
+ParticleSet::update and WaveFunction::J2OrbitalSoA are taking the 60% of the time, 84.4 seconds of totally 139.7 seconds
