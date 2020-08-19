@@ -1,0 +1,28 @@
+# Particle + Jastrow
+
+# Wavefunction
+
+## SPO
+| Name | 1w | batch  | Deriv |   |
+|---|---|---|---|---|
+| Spline C2R  | x | x |   |   |
+| Spline C2C  |   |   |   |   |
+| Spline R2R  |   |   |   |   |
+| LCAO |   |   |   |   |
+
+## Dets
+| Name | 1w | batch | Deriv |   |
+|---|---|---|---|---|
+| Single Det  | x | x |   |   |
+| Multi Det  |   |   |   |   |
+
+# Hamiltonian
+
+# Drivers
+| Name | 1w | batch |   |   |
+|---|---|---|---|---|
+| VMC  | x | x |   |   |
+| DMC  | x | p |   |   |
+| Opt  | x | p |   |   |
+
+##
