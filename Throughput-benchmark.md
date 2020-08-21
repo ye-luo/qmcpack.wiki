@@ -19,4 +19,5 @@ QMCPACK workload depends on the problem size N, the number of electrons. B-splin
 FOM = N^3 x Nwalker x DMC steps / wall clock time
 
 For example running the 256 atom NiO problem on Titan, 14 walkers per GPU, 19.65 seconds per step DMC.
-Then the full machine FOM = 18000 nodes x 0.95 x 3072^3 x 14 / 19.65 = 3.53 x 10^14
+Then the full machine FOM = 18000 nodes x 0.95 x 3072^3 x 14 / 19.65 = 3.53 x 10^14.
+This run used the CUDA code without delayed update algorithm.
