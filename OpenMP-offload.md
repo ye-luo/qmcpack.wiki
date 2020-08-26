@@ -58,11 +58,11 @@ Known issues:
 Using AOMP compiler. Verified with 0.7-6 release and Radeon VII.
 ```
 cmake -D CMAKE_C_COMPILER=/usr/lib/aomp/bin/clang  -D CMAKE_CXX_COMPILER=/usr/lib/aomp/bin/clang++ \
-      -D CMAKE_C_FLAGS="-march=native" \
-      -D CMAKE_CXX_FLAGS="-march=native -Xopenmp-target=amdgcn-amd-amdhsa -march=gfx906" \
-      -D OFFLOAD_TARGET="amdgcn-amd-amdhsa" \
+      -D ENABLE_OFFLOAD=1 \
+      -D OFFLOAD_TARGET=amdgcn-amd-amdhsa \
+      -D OFFLOAD_ARCH=gfx906 \
       -D CMAKE_FIND_ROOT_PATH=/opt/math-libraries/OpenBLAS/current \
-      -D QMC_MPI=0 -D ENABLE_OFFLOAD=1 ..
+      -D QMC_MPI=0 ..
 ```
 1. Due to Clang issue ~~4~~ 5, libomptarget is only safe to work with 1 thread. AOMP supports multiple GPU queues and the data race in libomptarget causes multi-threaded run to fail. https://github.com/ROCm-Developer-Tools/aomp/issues/23
 2. Excessive use of register reduces performance https://github.com/ROCm-Developer-Tools/aomp/issues/24
