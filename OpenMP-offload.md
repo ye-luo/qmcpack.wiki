@@ -61,7 +61,6 @@ cmake -D CMAKE_C_COMPILER=/usr/lib/aomp/bin/clang  -D CMAKE_CXX_COMPILER=/usr/li
       -D ENABLE_OFFLOAD=1 \
       -D OFFLOAD_TARGET=amdgcn-amd-amdhsa \
       -D OFFLOAD_ARCH=gfx906 \
-      -D CMAKE_FIND_ROOT_PATH=/opt/math-libraries/OpenBLAS/current \
       -D QMC_MPI=0 ..
 ```
 1. Due to Clang issue ~~4~~ 5, libomptarget is only safe to work with 1 thread. AOMP supports multiple GPU queues and the data race in libomptarget causes multi-threaded run to fail. https://github.com/ROCm-Developer-Tools/aomp/issues/23
