@@ -1,5 +1,5 @@
 # Particle + Jastrow
-
+Needs to move to GPU without moving data back and forth but support fallback for Jastrow factors running on the host.
 # Wavefunction
 
 ## SPO
