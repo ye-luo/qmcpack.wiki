@@ -26,3 +26,7 @@ Needs to move to GPU without moving data back and forth but support fallback for
 | Opt  | x | p |   |   |
 
 ##
+
+# Additional refactor
+1. Sanitize memory
+2. Consolidate xml input.
