@@ -6,8 +6,8 @@
 | Name | 1w | batch  | Deriv |   |
 |---|---|---|---|---|
 | Spline C2R  | x | x |   |   |
-| Spline C2C  |   |   |   |   |
-| Spline R2R  |   |   |   |   |
+| Spline C2C  | x | x |   |   |
+| Spline R2R  | - | - |   |   |
 | LCAO |   |   |   |   |
 
 ## Dets
