@@ -28,7 +28,7 @@ In a resource scope, where to find the resource to use in the batched APIs?
 ```C++
 static void A::mw_evaluate(const RefVectorWithLeader<A>& a_list)
 {
-  a_leader = a_list.getLeader();
+  auto& a_leader = a_list.getLeader();
   a_leader.resource_cublas(a_leader.resource_memory, multi_walker_positions);
 }
 ```
@@ -43,7 +43,7 @@ class B: public Base
   // make all the object member read only, write can only be done through the leader.
   {
     assert(this == &b_getLeader(); //safety mechanism making sure read access to object member is the same as leader
-    b_leader = b_list.getLeader();
+    auto& b_leader = b_list.getLeader();
     b_leader.resource_cublas(b_leader.resource_memory, multi_walker_positions);
   }
 }
@@ -54,4 +54,4 @@ So the "Leader" owns the resource in a given driver/resource scope. All the vtab
 Leader is not necessary be part of the RefVector collection. So no more treating element 0 in the collection special and the collection can serve 0-N elements.
 
 # Resource creation, copy and consumption
-The gold copy of TWF creates all the resources of the tree when it is being built outside QMC driver. When crowds are created in a driver, the resource tree is copied per crowd to serve the collection of walker objects in each crowd. In each resource scope in the driver, RefVectorWithLeader is built by designating a leader and taking a collection of walker objects from crowds, the shared resource is given to the leader.
+The gold copy of TWF creates all the resources of the tree when it is being built outside QMC driver. When crowds are created in a driver, the resource tree is copied per crowd to serve the collection of walker objects in each crowd. In each resource scope in the driver, RefVectorWithLeader is built by designating a leader and taking a collection of walker objects from a crowd, the crowd owned shared resource is given to the leader.
