@@ -46,5 +46,6 @@ class B: public Base
 }
 ```
 
-So the "Leader" owns the resource in a driver/resource scope. All the vtable dispatch is done via the leader.
-Leader is not necessary be part of the RefVector collection.
+So the "Leader" owns the resource in a given driver/resource scope. All the vtable dispatch is done via the leader.
+
+Leader is not necessary be part of the RefVector collection. So no more treat element 0 in the collection special.
