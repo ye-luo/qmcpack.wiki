@@ -8,8 +8,9 @@ Det_up Det_dn
   |       |  
 SPOSet  SPOSet
 ```
+A resource may show up anywhere in the tree. So the TWF resource tree is tied to the TWF tree.
 
-A shared resource serves a collection of walker objects like Dets/SPOSets.
+A shared resource serves a collection of walker objects.
 The detail of shared resource is only known to the class (locality) not globally.
 For example,
 1. Det_up clones share a BLAS handle. Det_up clones share a BLAS handle. 
