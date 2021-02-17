@@ -1,4 +1,4 @@
-TWF tree
+# TrialWaveFunction (TWF) tree
 ```
 TrialWaveFunction
   |    \
@@ -23,6 +23,7 @@ The other option can be passing the shared resource via function argument. This 
 2. resource distribution is static in driver scopes like PbyP.
 3. Resource usage of a class is tied to the state machine of that class. The state machines has the same scoped logic as the drivers.
 
+# Batched APIs
 In a resource scope, where to find the resource to use in the batched APIs?
 ```C++
 static void A::mw_evaluate(const RefVectorWithLeader<A>& a_list)
@@ -51,3 +52,6 @@ class B: public Base
 So the "Leader" owns the resource in a given driver/resource scope. All the vtable dispatch is done via the leader consistently with resources.
 
 Leader is not necessary be part of the RefVector collection. So no more treating element 0 in the collection special and the collection can serve 0-N elements.
+
+# Resource creation, copy and consumption
+The gold copy of TWF creates all the resources of the tree when it is being built outside QMC driver. When crowds are created in a driver, the resource tree is copied per crowd to serve the collection of walker objects in each crowd. In each resource scope in the driver, RefVectorWithLeader is built by designating a leader and taking a collection of walker objects from crowds.
