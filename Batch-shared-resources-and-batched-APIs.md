@@ -12,14 +12,14 @@ SPOSet  SPOSet
 A shared resource serves a collection of walker objects like Dets/SPOSets.
 The detail of shared resource is only known to the class (locality) not globally.
 For example,
-1. Det_up owns a BLAS handle.
-2. SPOSet owns a piece of device memory buffer.
+1. Det_up clones share a BLAS handle. Det_up clones share a BLAS handle. 
+2. SPOSet shares a piece of device memory buffer for output orbital values when multiple walkers are computed together.
 
 So every class in the TWF tree has acquireResource/releaseResource APIs to have a shared resource acquired at the beginning of a scope and released at the end. Such scopes are defined in QMC drivers where the APIs of TWF are called in specific sequences.
 
 The other option can be passing the shared resource via function argument. This is not adopted for the following reasons.
 1. resource kinds are diverse and unknown at the driver level.
-2. resource distribution is largely static.
+2. resource distribution is static in driver scopes like PbyP.
 3. Resource usage of a class is tied to the state machine of that class. The state machines has the same scoped logic as the drivers.
 
 Within such a resource scope, where to find the resource used by the collection?
@@ -30,15 +30,16 @@ static void A::mw_evaluate(const RefVectorWithLeader<A>& a_list)
   a_leader.resource_cublas(a_leader.resource_memory, multi_walker_positions);
 }
 ```
-However, not all the functions cannot be made fully static especially when virutal inheritance is used.
+
+However, not all the functions cannot be made fully static especially when virtual inheritance is used.
 ```C++
 irtual void Base::mw_evaluate(const RefVectorWithLeader<Base>& a_list);
 
 class B: public Base
 {
-  void B::mw_evaluate(const RefVectorWithLeader<B>& b_list) const
+  void B::mw_evaluate(const RefVectorWithLeader<B>& b_list) const // make all the object member read only, write can only be done through the leader.
   {
-    assert(this == &b_getLeader(); //safety mechanism
+    assert(this == &b_getLeader(); //safety mechanism making sure access to object member is the same as leader
     b_leader = b_list.getLeader();
     b_leader.resource_cublas(b_leader.resource_memory, multi_walker_positions);
   }
