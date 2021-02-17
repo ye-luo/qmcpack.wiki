@@ -33,11 +33,12 @@ static void A::mw_evaluate(const RefVectorWithLeader<A>& a_list)
 
 However, not all the functions cannot be made fully static especially when virtual inheritance is used.
 ```C++
-irtual void Base::mw_evaluate(const RefVectorWithLeader<Base>& a_list);
+Virtual void Base::mw_evaluate(const RefVectorWithLeader<Base>& a_list);
 
 class B: public Base
 {
-  void B::mw_evaluate(const RefVectorWithLeader<B>& b_list) const // make all the object member read only, write can only be done through the leader.
+  void B::mw_evaluate(const RefVectorWithLeader<B>& b_list) const override
+  // make all the object member read only, write can only be done through the leader.
   {
     assert(this == &b_getLeader(); //safety mechanism making sure access to object member is the same as leader
     b_leader = b_list.getLeader();
