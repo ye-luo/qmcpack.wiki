@@ -54,4 +54,4 @@ So the "Leader" owns the resource in a given driver/resource scope. All the vtab
 Leader is not necessary be part of the RefVector collection. So no more treating element 0 in the collection special and the collection can serve 0-N elements.
 
 # Resource creation, copy and consumption
-The gold copy of TWF creates all the resources of the tree when it is being built outside QMC driver. When crowds are created in a driver, the resource tree is copied per crowd to serve the collection of walker objects in each crowd. In each resource scope in the driver, RefVectorWithLeader is built by designating a leader and taking a collection of walker objects from crowds.
+The gold copy of TWF creates all the resources of the tree when it is being built outside QMC driver. When crowds are created in a driver, the resource tree is copied per crowd to serve the collection of walker objects in each crowd. In each resource scope in the driver, RefVectorWithLeader is built by designating a leader and taking a collection of walker objects from crowds, the shared resource is given to the leader.
