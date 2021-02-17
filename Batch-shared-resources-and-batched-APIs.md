@@ -23,7 +23,7 @@ The other option can be passing the shared resource via function argument. This 
 2. resource distribution is static in driver scopes like PbyP.
 3. Resource usage of a class is tied to the state machine of that class. The state machines has the same scoped logic as the drivers.
 
-Within such a resource scope, where to find the resource used by the collection?
+In a resource scope, where to find the resource to use in the batched APIs?
 ```C++
 static void A::mw_evaluate(const RefVectorWithLeader<A>& a_list)
 {
@@ -32,7 +32,7 @@ static void A::mw_evaluate(const RefVectorWithLeader<A>& a_list)
 }
 ```
 
-However, not all the functions cannot be made fully static especially when virtual inheritance is used.
+However, not all the functions can be made fully static especially when virtual inheritance is used.
 ```C++
 Virtual void Base::mw_evaluate(const RefVectorWithLeader<Base>& a_list);
 
@@ -41,13 +41,13 @@ class B: public Base
   void B::mw_evaluate(const RefVectorWithLeader<B>& b_list) const override
   // make all the object member read only, write can only be done through the leader.
   {
-    assert(this == &b_getLeader(); //safety mechanism making sure access to object member is the same as leader
+    assert(this == &b_getLeader(); //safety mechanism making sure read access to object member is the same as leader
     b_leader = b_list.getLeader();
     b_leader.resource_cublas(b_leader.resource_memory, multi_walker_positions);
   }
 }
 ```
 
-So the "Leader" owns the resource in a given driver/resource scope. All the vtable dispatch is done via the leader.
+So the "Leader" owns the resource in a given driver/resource scope. All the vtable dispatch is done via the leader consistently with resources.
 
-Leader is not necessary be part of the RefVector collection. So no more treat element 0 in the collection special.
+Leader is not necessary be part of the RefVector collection. So no more treating element 0 in the collection special and the collection can serve 0-N elements.
