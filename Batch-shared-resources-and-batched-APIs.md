@@ -49,6 +49,7 @@ Every class in the TWF tree has acquireResource/releaseResource APIs allowing th
 Peter:
 It would be nice to pass the shared resources in the flex and then mw arguments but for expedience we build up the resource collection as the TWF goes through its many initialization steps and onrolling this state sequence is essential to delivering the correct shared resources to the correct WFC's later. More analysis is needed to break resources out of the TWF state machine and into a scheme where resources can be handled based WFCs and there evaluation requirements and not the sequence of states that instantiated them in the TWF.
 This is what the cursor in the Resource collection is about.
+
 Ye:
 I still doubt about the necessity and how to "pass the shared resources in the flex and then mw arguments".
 The cursor method will be replaced by indexing for sure. Even if we can pass resources via arguments, we still need to handle vtable explicitly from the leader I guess.
