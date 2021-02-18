@@ -53,6 +53,7 @@ This is what the cursor in the Resource collection is about.
 Ye:
 passing ResourceCollection can only be done after we changed the cursor method to indexes which has been attempted and failed to more preparation work needed. Once this is completed. We may pass the shared resources in the flex and then mw arguments.
 Even if we can pass resources via arguments, we still need to handle vtable explicitly from the leader instead of walker[0] I assume.
+One more thought, shared resource may has dependencies. TWF needs pair of distances form ParticleSet. Grabing P_leader.shared_resource.Temp_r is more natural than indexing into a piece of anonymous resource in the ResourceCollection.
 
 # Batched APIs
 In a resource scope, where to find the resource to use in the batched APIs?
