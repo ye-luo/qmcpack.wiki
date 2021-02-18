@@ -15,33 +15,39 @@ A shared resource simply serves a collection of indistinguishable walker objects
 2. SPOSet shares a piece of device memory buffer for output orbital values when multiple walkers are computed together.
 
 A ResourceCollection (right now only used in TWF, it may cover ParticleSet and Hamiltonian) collects all the shared resources created when instantiating the gold TWF tree which is built when parsing the wavefunction input before creating any the drivers.
-This is a first step to shared resources for batching. Now we can capture from the TWF a set of resources and store them in a composed object.
+This is a first step to prepare shared resources for batching. Now we can capture from the TWF a set of resources and store them in a composed object.
 And we can move this composed object from one TWF to another so we can keep it in a crowd scope even as walkers enter and leave that scope.
 
-When crowds are created in a driver, the gold ResourceCollection is copied once per crowd to serve the collection of walker objects in each crowd but not yet given to any walker in the crowd.
+When crowds are created in a driver, the gold ResourceCollection is copied once per crowd to serve the collection of walker objects in each crowd but not yet designated to any walker in the crowd.
 In each resource scope in the driver, RefVectorWithLeader is built by designating a leader and taking a collection of walker objects from a crowd. The per-crowd shared resource is given to the crowd leader at the beginning of this scope and taken back at the end. 
 For now its good enough since resource distribution is static in driver scopes like PbyP or Tmoves. So once per crowd current scope, we need to give a leader the resources and take them back. The only change to the other APIs is to change RefVectors to RefVectorsWithLeader which is a simple change.
 
-Every class in the TWF tree has acquireResource/releaseResource APIs allowing the shared resources from this ResourceCollection to be acquired at the beginning of a scope and released at the end. This process is hidden by ResourceCollectionLock.
+Every class in the TWF tree has acquireResource/releaseResource APIs allowing the shared resources from this ResourceCollection to be acquired at the beginning of a scope and released at the end. This process is hidden by ResourceCollectionLock using RAII.
 ```
-{
-  // designate the leader
-  const RefVectorWithLeader<TrialWaveFunction> walker_twfs(crowd.get_walker_twfs()[0], crowd.get_walker_twfs());
-  // hand the shared resource to the leader.
-  ResourceCollectionLock<TrialWaveFunction> resource_lock(crowd.getTWFSharedResource(), crowd.get_walker_twfs()[0]);
-  // pbyp + hamiltonian
+{ // crowd scope
+  {
+    // designate the leader
+    const RefVectorWithLeader<TrialWaveFunction> walker_twfs(crowd.get_walker_twfs()[0], crowd.get_walker_twfs());
+    // hand the shared resource to the leader.
+    ResourceCollectionLock<TrialWaveFunction> resource_lock(crowd.getTWFSharedResource(), crowd.get_walker_twfs()[0]);
+    // pbyp + hamiltonian
+  }
+  {
+    // T-move section. only work on walkers touched by T-moves.
+    const RefVectorWithLeader<TrialWaveFunction> walker_twfs(tmove_touched_walkers[0], tmove_touched_walkers);
+    ResourceCollectionLock<TrialWaveFunction> resource_lock(crowd.getTWFSharedResource(), tmove_touched_walkers[0]);
+  }
 }
-{
-  // T-move section. only work on walkers touched by T-moves.
-  const RefVectorWithLeader<TrialWaveFunction> walker_twfs(tmove_touched_walkers[0], tmove_touched_walkers);
-  ResourceCollectionLock<TrialWaveFunction> resource_lock(crowd.getTWFSharedResource(), tmove_touched_walkers[0]);
+
+{ population scope
+  // walker control. only work on walkers received or copied.
+  const RefVectorWithLeader<TrialWaveFunction> walker_twfs(gold_walker, tmove_touched_walkers);
+  ResourceCollectionLock<TrialWaveFunction> resource_lock(population.getTWFSharedResource(), gold_walker);
 }
 ```
 
-It would be nice to pass the shared resources in the flex and then mw arguments but for expedience we build up the resource collection as the TWF goes through its many intialization steps and onrolling this state sequence is essential to delivering the correct shared resources to the correct wfc's later.
-
-More analysis is needed to break resources out of the TWF state machine and into a scheme where resources can be handled based wfcs and there evaluation requirements and not the sequence of states that instantiated them in the TWF.
-This is what the cursor in the Resource collection is about. 
+It would be nice to pass the shared resources in the flex and then mw arguments but for expedience we build up the resource collection as the TWF goes through its many initialization steps and onrolling this state sequence is essential to delivering the correct shared resources to the correct WFC's later. More analysis is needed to break resources out of the TWF state machine and into a scheme where resources can be handled based WFCs and there evaluation requirements and not the sequence of states that instantiated them in the TWF.
+This is what the cursor in the Resource collection is about.
 
 # Batched APIs
 In a resource scope, where to find the resource to use in the batched APIs?
@@ -69,6 +75,4 @@ class B: public Base
 }
 ```
 
-So the "Leader" owns the resource in a given driver/resource scope. All the vtable dispatch is done via the leader consistently with resources.
-
-Leader is not necessary be part of the RefVector collection. So the leader could just be So no more treating element 0 in the collection special and the collection can serve 0-N elements. 
+So the "Leader" owns the shared resource in a given driver/resource scope. All the vtable dispatch is done via the leader consistently with shared resources. Leader is not necessary be part of the RefVector collection. So the leader could just be So no more treating element 0 in the collection special and the collection can serve 0-N elements. 
