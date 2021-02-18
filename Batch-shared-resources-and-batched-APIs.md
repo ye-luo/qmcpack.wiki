@@ -51,8 +51,8 @@ It would be nice to pass the shared resources in the flex and then mw arguments 
 This is what the cursor in the Resource collection is about.
 
 Ye:
-I still doubt about the necessity and how to "pass the shared resources in the flex and then mw arguments".
-The cursor method will be replaced by indexing for sure. Even if we can pass resources via arguments, we still need to handle vtable explicitly from the leader I guess.
+passing ResourceCollection can only be done after we changed the cursor method to indexes which has been attempted and failed to more preparation work needed. Once this is completed. We may pass the shared resources in the flex and then mw arguments.
+Even if we can pass resources via arguments, we still need to handle vtable explicitly from the leader instead of walker[0] I assume.
 
 # Batched APIs
 In a resource scope, where to find the resource to use in the batched APIs?
