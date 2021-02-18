@@ -1,4 +1,4 @@
-# TrialWaveFunction (TWF) tree
+# TrialWaveFunction (TWF) tree and shared resource
 ```
 TrialWaveFunction
   |    \
