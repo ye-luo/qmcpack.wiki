@@ -33,8 +33,7 @@ In a resource scope, where to find the resource to use in the batched APIs?
 static void A::mw_evaluate(const RefVectorWithLeader<A>& a_list)
 {
   auto& a_leader = a_list.getLeader();
-  // this is unclear
-  a_leader.resource_cublas(a_leader.resource_memory, multi_walker_positions);
+  batched_gemm(a_leader.shared_resource.get_cublas_handle(), extractDataPtrsFromBs(a_list), a_list.size(), a_leader.shared_resource.get_memory_resource());
 }
 ```
 
@@ -49,11 +48,7 @@ class B: public Base
   {
     assert(this == &b_getLeader(); //safety mechanism making sure read access to object member is the same as leader
     auto& b_leader = b_list.getLeader();
-    // Don't understand this.
-    b_leader.resource_cublas(b_leader.resource_memory, multi_walker_positions);
-    // I thought this would look like WFCResourceConsumer in the test.
-    // then
-    some_batch_cublas_call(this_wfcs_resource.get_cublas_handle(),extractDataPtrsFromBs(b_list),b_list.size(),this_wfcs_resource.get_memory_resource());
+    batched_gemm(b_leader.shared_resource.get_cublas_handle(), extractDataPtrsFromBs(b_list), b_list.size(), b_leader.shared_resource.get_memory_resource());
   }
 }
 ```
