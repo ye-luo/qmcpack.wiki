@@ -8,7 +8,7 @@ Det_up Det_dn
   |       |  
 SPOSet  SPOSet
 ```
-A resource may be defined anywhere in the tree but there are multiple levels of type erasure used in the tree. The detail of resource is only known to the actual derived class not globally. For instance there are many derived classes of WaveFunctionComponent with unknown (to the TWF) resource needs. Currently there is no mechanism to build this set of resources except by instantiating the complete TWF tree. A shared resource simply serves a collection of walker objects instead of just one. (Question: twf_resource_ == nullptr for all but leaders and Gold TWF?)
+A resource may be defined anywhere in the tree but there are multiple levels of type erasure used in the tree. The detail of resource is only known to the actual derived class not globally. For instance there are many derived classes of WaveFunctionComponent with unknown (to the TWF) resource needs. Also an SPOSet is not unknown out side a determinant class. Currently there is no mechanism to build this set of resources except by instantiating the complete TWF tree. A shared resource simply serves a collection of indistinguishable walker objects instead of just a particular one. A ResourceCollection (right now only used in TWF) handles all the resources created in TWF tree.
 
 For example,
 1. Det_up clones share a BLAS handle. Det_up clones share a BLAS handle. 
