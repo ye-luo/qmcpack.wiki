@@ -8,9 +8,9 @@ Det_up Det_dn
   |       |  
 SPOSet  SPOSet
 ```
-A resource may be defined anywhere in the tree but there are multiple levels of type erasure used in the tree and the tree is built dynamically based on the input. The detail of resource is only known to the actual derived class not globally. For instance there are many derived classes of WaveFunctionComponent with unknown (to the TWF) resource needs. Also an SPOSet is unknown out side a determinant class. Currently there is no mechanism to build this set of resources except by instantiating the complete TWF tree. A shared resource simply serves a collection of indistinguishable walker objects.
+A resource may be defined anywhere in the tree but there are multiple levels of type erasure used in the tree and the tree is built dynamically based on the input. The detail of resource is only known to the actual derived class not globally. For instance there are many derived classes of WaveFunctionComponent with unknown (to the TWF) resource needs. Also an SPOSet is unknown out side a determinant class. Currently there is no mechanism to build this set of resources except by instantiating the complete TWF tree.
 
-For example,
+A shared resource simply serves a collection of indistinguishable walker objects. For example,
 1. Det_up clones share a BLAS handle. Det_dn clones share another BLAS handle. The two handles are independent.
 2. SPOSet shares a piece of device memory buffer for output orbital values when multiple walkers are computed together.
 
