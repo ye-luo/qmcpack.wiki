@@ -18,20 +18,20 @@ As first step to managing these shared resources we push them up into a Resource
 
 Then every class in the TWF tree has acquireResource/releaseResource APIs allowing the shared resources from this ResourceCollection to be acquired at the beginning of a scope and released at the end. Such scopes are defined in QMC drivers where the APIs of TWF are called in specific sequences. (Example would be helpful)
 
-Right now this is a useful step because it makes a first capture from WFC of resources and there storage in a composed object.
-It is clearer than adding this as another special quality of index 0 in addition to vtable resolution.
-1. resource distribution is static in driver scopes like PbyP. So once per crowd current scope we need to give a leader the resources and take them back. The only change to the other APIs is to change RefVectors to RefVectorsWithLeader which is a brain dead change.
+This is a first step to shared resources for batching. Now we can capture from the WFCs a set of resources and store them in a composed object.
+And we can move this composed object from one TWF to another so we can keep it in a crowd scope even as walkers enter and leave that scope.
 
-This statement:
-The other option can be passing the shared resource via function argument. This is not adopted for the following reasons.
+For now its good enough since resource distribution is static in driver scopes like PbyP. So once per crowd current scope we need to give a leader the resources and take them back. The only change to the other APIs is to change RefVectors to RefVectorsWithLeader which is a simple change.
+
+It would be nice to pass the shared resources in the flex and then mw arguments but for expedience we build up the resource collection as the TWF goes through its many intialization steps and onrolling this state sequence is essential to delivering the correct shared resources to the correct wfc's later. More analysis is needed to break resources out of the TWF state machine and into a scheme where resources can be handled based wfcs and there evaluation requirements and not the sequence of states that instantiated them in the TWF.
 
 And these two I'm not sure about.
 1. resource kinds are diverse and unknown at the driver level.
-I don't think this matters the Driver can easily own a vector of resource collections size num_crowds for each compute type.
-I think the issue with the API is this weird cursor stuff.
+I don't think this matters the Driver can easily own a vector of resource collections of size num_crowds for each compute type.
+But A WFC having "published" its resource requirements gets those resources (which are implementation specific) back how? Right now with this weird cursor stuff.
 
 3. Resource usage of a class is tied to the state machine of that class.
-In terms of initialization we have that once the Gold TWF exists.
+In terms of the set of used resources we have that once the Gold TWF exists.
 The state machines have the same scoped logic as the drivers.
 I guess this relates to the whole issue with the cursor and insuring you get the correct resource for the correct wfcs?
 
