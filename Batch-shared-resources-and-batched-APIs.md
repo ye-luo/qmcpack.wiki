@@ -33,7 +33,7 @@ In a resource scope, where to find the resource to use in the batched APIs?
 static void A::mw_evaluate(const RefVectorWithLeader<A>& a_list)
 {
   auto& a_leader = a_list.getLeader();
-  batched_gemm(a_leader.shared_resource.get_cublas_handle(), extractDataPtrsFromBs(a_list), a_list.size(), a_leader.shared_resource.get_memory_resource());
+  batched_gemm(a_leader.shared_resource.get_cublas_handle(), extractDataPtrsFromAs(a_list), a_list.size(), a_leader.shared_resource.get_memory_resource());
 }
 ```
 
