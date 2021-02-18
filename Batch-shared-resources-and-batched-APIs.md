@@ -25,15 +25,7 @@ For now its good enough since resource distribution is static in driver scopes l
 
 It would be nice to pass the shared resources in the flex and then mw arguments but for expedience we build up the resource collection as the TWF goes through its many intialization steps and onrolling this state sequence is essential to delivering the correct shared resources to the correct wfc's later. More analysis is needed to break resources out of the TWF state machine and into a scheme where resources can be handled based wfcs and there evaluation requirements and not the sequence of states that instantiated them in the TWF.
 
-And these two I'm not sure about.
-1. resource kinds are diverse and unknown at the driver level.
-I don't think this matters the Driver can easily own a vector of resource collections of size num_crowds for each compute type.
-But A WFC having "published" its resource requirements gets those resources (which are implementation specific) back how? Right now with this weird cursor stuff.
-
-3. Resource usage of a class is tied to the state machine of that class.
-In terms of the set of used resources we have that once the Gold TWF exists.
-The state machines have the same scoped logic as the drivers.
-I guess this relates to the whole issue with the cursor and insuring you get the correct resource for the correct wfcs?
+This is what the cursor in the Resource collection is about. 
 
 # Batched APIs
 In a resource scope, where to find the resource to use in the batched APIs?
@@ -41,6 +33,7 @@ In a resource scope, where to find the resource to use in the batched APIs?
 static void A::mw_evaluate(const RefVectorWithLeader<A>& a_list)
 {
   auto& a_leader = a_list.getLeader();
+  // this is unclear
   a_leader.resource_cublas(a_leader.resource_memory, multi_walker_positions);
 }
 ```
