@@ -36,6 +36,7 @@ Known issues:
 To get register usage, smem:
 1. Add -Xcuda-ptxas -v to CMAKE_CXX_FLAGS to print per cpp
 2. Add -v to CMAKE_EXE_LINKER_FLAGS to print at linking
+
 For debugging or profiling
 1. -Xcuda-ptxas --generate-line-info to CMAKE_CXX_FLAGS
 2. --cuda-noopt-device-debug to CMAKE_CXX_FLAGS
