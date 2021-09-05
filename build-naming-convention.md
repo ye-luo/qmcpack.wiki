@@ -1,0 +1,1 @@
+`build_<machine>_<hardware(CPU/GPU)>_<compiler>_<offload/legacy-cuda/cuda2hip>_<real/cplx>_<FP/MP>`
