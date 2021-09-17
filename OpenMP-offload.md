@@ -16,6 +16,7 @@ In conjunction with CUDA math libraries, add the following cmake flag.
 4. deterministic-diamondC_2x1x1_pp-vmcbatch-dmcbatch-mwalkers_sdbatch_sdj-1-4 and 1-16 not passing
 
 ## XL
+XL is no longer supported due to missing C++17 support.
 XL 16.1.1 Linux version is not fully C++14 compliant but enough for the current QMCPACK needs. Use `-qxflag=disable__cplusplusOverride` to override C++ macro and use C++14 features.
 Use the following cmake line on Summit P9+V100
 ```
