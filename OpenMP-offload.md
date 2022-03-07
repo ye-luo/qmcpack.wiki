@@ -66,6 +66,11 @@ cmake -DCMAKE_C_COMPILER=cc -DCMAKE_CXX_COMPILER=CC \
 ```
 
 # AMD GPU
+In conjunction with ROCm math libraries, add the following cmake flag.
+```
+-DENABLE_CUDA=ON -DQMC_CUDA2HIP=ON
+```
+
 ## AOMP
 Using AOMP compiler. Verified with 0.7-6 release and Radeon VII.
 ```
