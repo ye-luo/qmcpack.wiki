@@ -36,8 +36,7 @@ memory error in compiler shipped OpenMP offload runtime library.
 cmake -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ -DQMC_MPI=OFF \
       -DENABLE_OFFLOAD=ON -DOFFLOAD_TARGET=nvptx64-nvidia-cuda -DOFFLOAD_ARCH=sm_70 -DUSE_OBJECT_TARGET=ON ..
 ```
-Although LLVM Clang compiler supports OpenMP offload. There are few outstanding bugs causing it not being able to compile and run QMCPACK.
-Known issues:
+List of known issues:
 1. ~~Only support CUDA 10.0 and below. https://bugs.llvm.org/show_bug.cgi?id=44587~~ Need to build libomptarget with Clang 10.
 2. ~~cmath/math.h header file conflict affecting x86 not ppc64le. https://bugs.llvm.org/show_bug.cgi?id=42061, https://bugs.llvm.org/show_bug.cgi?id=42798, https://bugs.llvm.org/show_bug.cgi?id=42799~~ to be released in Clang 11.
 3. Static linking fat binary is still broken and causes runtime error. https://bugs.llvm.org/show_bug.cgi?id=42395 and https://bugs.llvm.org/show_bug.cgi?id=38703. We have a workaround, add -DUSE_OBJECT_TARGET=ON in cmake.
