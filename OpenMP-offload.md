@@ -1,37 +1,41 @@
 To enable OpenMP offload to GPUs in QMCPACK, use the following cmake flag.
 ```
--DENABLE_OFFLOAD=1
+-DENABLE_OFFLOAD=ON
 ```
 # Nvidia GPU
 
 In conjunction with CUDA math libraries, add the following cmake flag.
 ```
--DENABLE_CUDA=1 # This is not the QMC_CUDA flag for the CUDA kernels.
+-DENABLE_CUDA=ON # This is not the QMC_CUDA flag for the QMCPACK legacy CUDA implementation.
 ```
 ## NVHPC
-21.7 have the following issues.
-1. failing test_particle due to target nowait bug.
-2. CPU. Numerics/Quadrature.h quadrature check failing due to bad vectorization
-3. std::min offload region is bad. Use `#define MIN(a,b) ((a) <= (b) ? (a) : (b))` instead.
-4. deterministic-diamondC_2x1x1_pp-vmcbatch-dmcbatch-mwalkers_sdbatch_sdj-1-4 and 1-16 not passing
+22.2 have the following issues.
+1. ~~failing test_particle due to target nowait bug.~~
+2. ~~CPU. Numerics/Quadrature.h quadrature check failing due to bad vectorization~~
+3. ~~std::min offload region is bad. Use `#define MIN(a,b) ((a) <= (b) ? (a) : (b))` instead.~~
+
+Here is the list of failing unit test.
+```
+12 - deterministic-unit_test_omptarget_blas (Subprocess aborted).
+13 - deterministic-unit_test_particle (Failed).
+bad memory access in kernel
+25 - deterministic-unit_test_wavefunction_trialwf (Failed)
+29 - deterministic-unit_test_hamiltonian_coulomb (Subprocess aborted)
+depends on 13.
+32 - deterministic-unit_test_estimators (Subprocess aborted)
+33 - deterministic-unit_test_drivers (Subprocess aborted)
+34 - deterministic-unit_test_new_drivers (Subprocess aborted)
+memory error in compiler shipped OpenMP offload runtime library.
+```
 
 ## XL
 **XL is no longer supported due to missing C++17 compiler support.**
-XL 16.1.1 Linux version is not fully C++14 compliant but enough for the current QMCPACK needs. Use `-qxflag=disable__cplusplusOverride` to override C++ macro and use C++14 features.
-Use the following cmake line on Summit P9+V100
-```
-cmake -DCMAKE_C_COMPILER=mpixlc -DCMAKE_CXX_COMPILER=mpixlC \
-      -DENABLE_OFFLOAD=1 -DENABLE_CUDA=1 \
-      -DCMAKE_CXX_FLAGS="-qxflag=disable__cplusplusOverride -isystem /sw/summit/gcc/6.4.0/include/c++/6.4.0/powerpc64le-none-linux-gnu -qgcc_cpp_stdinc=/sw/summit/gcc/6.4.0/include/c++/6.4.0" \
-      -DCMAKE_CXX_STANDARD_LIBRARIES=/sw/summit/gcc/6.4.0/lib64/libstdc++.a \
-      ..
-```
-
-To get register usage, smem:
-1. Add -Xptxas -v to CMAKE_CXX_FLAGS to print per cpp
-2. Add -Xnvcc --nvlink-options=-v to CMAKE_EXE_LINKER_FLAGS to print at linking
 
 ## Clang
+```
+cmake -DCMAKE_C_COMPILER=cc -DCMAKE_CXX_COMPILER=CC \
+      -DENABLE_OFFLOAD=ON -DOFFLOAD_ARCH=sm_70 -DUSE_OBEJCT_TARGET=ON \ ..
+```
 Although LLVM Clang compiler supports OpenMP offload. There are few outstanding bugs causing it not being able to compile and run QMCPACK.
 Known issues:
 1. ~~Only support CUDA 10.0 and below. https://bugs.llvm.org/show_bug.cgi?id=44587~~ Need to build libomptarget with Clang 10.
@@ -53,18 +57,8 @@ For debugging or profiling
 Clang derived Cray compilers 9.0 can compile but cannot link QMCPACK.
 ```
 cmake -DCMAKE_C_COMPILER=cc -DCMAKE_CXX_COMPILER=CC \
-      -DENABLE_OFFLOAD=1 -DENABLE_CUDA=1 \
-      -DQMC_MIXED_PRECISION=1 -DCUDA_ARCH=sm_70 \
-      -DCUDA_HOST_COMPILER=`which gcc` -DENABLE_TIMERS=1 ..
+      -DENABLE_OFFLOAD=1 -DOFFLOAD_ARCH=sm_70 \ ..
 ```
-Known issues:
-1. Clang issue #2 affects Cray 9.1 and 10.
-2. Fat binary linker error modf, sincos, sincosf with Cray 9.0
-```
-@E@nvlink error   : Undefined reference to 'modf' in '/tmp/cooltmp-fed625/tmp_cce_omp_offload_linkerlibqmcwfs.a__SplineC2ROMP.cpp.o__sec.cubin'
-
-```
-3. Only default stream is used in Cray 9.0 OpenMP runtime library.
 
 # AMD GPU
 ## AOMP
@@ -72,5 +66,9 @@ Using AOMP compiler. Verified with 0.7-6 release and Radeon VII.
 ```
 cmake -DCMAKE_C_COMPILER=clang  -DCMAKE_CXX_COMPILER=clang++ -DQMC_MPI=OFF -D ENABLE_OFFLOAD=ON  -DHDF5_PREFER_PARALLEL=OFF    -DQMC_CUDA2HIP=ON -DENABLE_CUDA=ON  -DQMC_OFFLOAD_ROCM_WORKAROUND_BRANCH_IN_PARALLEL=OFF -DCMAKE_PREFIX_PATH=/home/yeluo/rocm/aomp -DHIP_ROOT_DIR=/home/yeluo/rocm/aomp ..
 ```
-1. Due to Clang issue ~~4~~ 5, libomptarget is only safe to work with 1 thread. AOMP supports multiple GPU queues and the data race in libomptarget causes multi-threaded run to fail. https://github.com/ROCm-Developer-Tools/aomp/issues/23
+1. ~Due to Clang issue ~~4~~ 5, libomptarget is only safe to work with 1 thread. AOMP supports multiple GPU queues and the data race in libomptarget causes multi-threaded run to fail. https://github.com/ROCm-Developer-Tools/aomp/issues/23~
 2. Excessive use of register reduces performance https://github.com/ROCm-Developer-Tools/aomp/issues/24
+3. Runtime overhead on H2D and D2H tranfers. https://github.com/ROCm-Developer-Tools/aomp/issues/160
+4. Reduce synchronization needed. https://github.com/ROCm-Developer-Tools/aomp/issues/161
+
+## Clang
