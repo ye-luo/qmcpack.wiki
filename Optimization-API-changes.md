@@ -8,8 +8,9 @@ void checkOutVariables(const opt_variables_type& active)
 void resetParameters(const opt_variables_type& active)
 
 Proposed changes.
-void checkInVariables(opt_variables_type& active) const # this does query only
+void checkInVariables(opt_variables_type& active) const ! this does query only
 void checkOutVariables(const opt_variables_type& active, component_list)
-  # use component_list to select a subset
-  # set up indices into active. This affects the behavior of evaluateDerivatives.
-void resetParameters(const opt_variables_type& active, component_list) # use component_list to select a subset
+  ! use component_list to select a subset
+  ! set up indices into active. This affects the behavior of evaluateDerivatives.
+void resetParameters(const opt_variables_type& active, component_list)
+   ! use component_list to select a subset
