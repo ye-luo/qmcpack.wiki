@@ -17,6 +17,7 @@ void resetParameters(const opt_variables_type& active, component_list)
   # use component_list to select a subset
   # it should be called outside TWF tree
 ```
+Move them to a separate class.
 
 How to handle RHF?
 1. once resetParameters is called outside there won't be an issue of calling resetParameters twice.
