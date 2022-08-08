@@ -1,23 +1,38 @@
 Using WFC as an example, SPO and functors are similar
-```
-IsOptimizing # this component is actively being optimized.
-Optimizable  # this component supports Opt.
 
-void checkInVariables(opt_variables_type& active)
-void checkOutVariables(const opt_variables_type& active)
-void resetParameters(const opt_variables_type& active)
 ```
-Proposed changes.
+class OptimizableObject
+{
+  IsOptimizing # this component is actively being optimized. ?? need this?
+  void checkInVariablesExclusive(opt_variables_type& active)
+  void resetParametersExclusive(const opt_variables_type& active)
+}
 ```
-void checkInVariables(opt_variables_type& active) const ! this does query only
-void checkOutVariables(const opt_variables_type& active, component_list)
-  # use component_list to select a subset
-  # set up indices into active. This affects the behavior of evaluateDerivatives.
-void resetParameters(const opt_variables_type& active, component_list)
-  # use component_list to select a subset
-  # it should be called outside TWF tree
+It should be called outside TWF tree.
+
 ```
-Move them to a separate class.
+class WFC/SPO
+{
+  virtual isOptimizable()
+  virtual extractOptimizableObjectRefs()
+  void checkOutVariables(const opt_variables_type& active)
+    # use component_list to select a subset
+    # set up indices into active. This affects the behavior of evaluateDerivatives.
+}
+```
+
+use case
+```
+Psi.extractOptimizableObjectRefs(opt_obj_list)
+foreach opt_obj
+  opt_obj.checkInVariablesExclusive()
+Psi.checkOutVariables(active)
+Psi.evaluateDeriv
+... generate new param
+foreach opt_obj
+  opt_obj.resetParametersExclusive()
+``
+
 
 How to handle RHF?
 1. once resetParameters is called outside there won't be an issue of calling resetParameters twice.
