@@ -1,5 +1,4 @@
 Using WFC as an example, SPO and functors are similar
-
 ```
 class OptimizableObject
 {
@@ -24,8 +23,10 @@ class WFC/SPO
 use case
 ```
 Psi.extractOptimizableObjectRefs(opt_obj_list)
+# optionally filter opt_obj
 foreach opt_obj
   opt_obj.checkInVariablesExclusive()
+# all the optimized parameters should have been selected.
 Psi.checkOutVariables(active)
 Psi.evaluateDeriv
 ... generate new param
