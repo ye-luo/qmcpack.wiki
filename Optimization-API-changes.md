@@ -16,7 +16,7 @@ class WFC/SPO
   virtual extractOptimizableObjectRefs()
   void checkOutVariables(const opt_variables_type& active)
     # use component_list to select a subset
-    # set up indices into active. This affects the behavior of evaluateDerivatives.
+    # set up indices based on active. This affects the behavior of evaluateDerivatives.
 }
 ```
 
