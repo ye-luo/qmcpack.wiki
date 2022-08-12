@@ -7,7 +7,7 @@ class OptimizableObject
   void resetParametersExclusive(const opt_variables_type& active)
 }
 ```
-It should be called outside TWF tree.
+checkInVariablesExclusive and resetParametersExclusive should be called outside TWF tree.
 
 ```
 class WFC/SPO
