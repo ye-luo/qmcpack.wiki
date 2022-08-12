@@ -22,7 +22,7 @@ class WFC/SPO
 
 use case
 ```
-Psi.extractOptimizableObjectRefs(opt_obj_list)
+opt_obj_list = Psi.extractOptimizableObjectRefs()
 # optionally filter opt_obj
 foreach opt_obj
   opt_obj.checkInVariablesExclusive()
