@@ -34,7 +34,7 @@ hybrid
            <parameter name="energy">                   0.95 </parameter>
         <cont>
       </optimize>
-      <optimize MinMethod="OneShiftOnly" loop="4">
+      <optimize MinMethod="decent" loop="4">
         <vmc>  
           <parameter name="walkers_per_rank"    >    16              </parameter>
         </vmc>
