@@ -11,7 +11,6 @@
         <parameter name="warmupSteps"         >    50             </parameter>
         <parameter name="useDrift"            >    no              </parameter>
         <estimator name="LocalEnergy" hdf5="no"/>
-        <parameter name="nonlocalpp"          >    no              </parameter>
       </vmc>
       <cost>
          <parameter name="energy">                   0.95 </parameter>
