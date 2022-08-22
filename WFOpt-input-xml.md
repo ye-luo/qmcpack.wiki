@@ -20,10 +20,10 @@
     </optimize>
   </qmc>
 ```
-Q1. should `<vmc>` and `<cost>` be inside optimize or not?
+* Q1. should `<vmc>` and `<cost>` be inside optimize or not?
 If inside, they are specifically used by an optimizer.
 If outside, they are independent component of WFOpt driver, parallel to `<optimize>
-Q2. there is only one element `<optimize>` inside . If only one element is allowed, why should we have it as a element.
+* Q2. there is only one element `<optimize>` inside . If only one element is allowed, why should we have it as a element.
 
 
 hybrid
