@@ -17,7 +17,7 @@
          <parameter name="energy">                   0.95 </parameter>
          <parameter name="unreweightedvariance">     0.00 </parameter>
          <parameter name="reweightedvariance">       0.05 </parameter>
-      <cont>
+      </cost>
     </optimize>
   </qmc>
 ```
@@ -32,7 +32,7 @@ hybrid
         </vmc>
         <cost>
            <parameter name="energy">                   0.95 </parameter>
-        <cont>
+        </cost>
       </optimize>
       <optimize MinMethod="decent" loop="4">
         <vmc>  
@@ -40,7 +40,7 @@ hybrid
         </vmc>
         <cost>
            <parameter name="energy">                   0.95 </parameter>
-        <cont>
+        </cost>
       </optimize>
     </optimize>
   </qmc>
